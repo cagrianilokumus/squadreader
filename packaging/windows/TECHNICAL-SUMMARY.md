@@ -48,14 +48,15 @@ Only the one whose port matches is opened with `PROCESS_VM_READ`.
 ## Account and privileges
 
 When it runs from a hosting panel, it needs exactly one thing: to run as the
-account that runs `SquadGameServer.exe` (or one with `PROCESS_VM_READ` on
-it). No administrator rights.
+account that runs `SquadGameServer.exe`. No administrator rights.
 
-If opening the game is refused, the reader tries once to switch on
-`SeDebugPrivilege` **if the account already holds it** (only administrators
-and LocalSystem do; a normal account does not, and nothing is granted). That
-is how an administrator could read a game started by another user. Under a
-normal account this attempt does nothing.
+It never uses `SeDebugPrivilege`. The first thing every command does is
+remove that privilege from its own process token (`SE_PRIVILEGE_REMOVED`, so
+it cannot be switched back on), and every process it starts inherits the
+token without it. Under a normal account, which does not hold it, there is
+nothing to remove. The log's first lines say which applied
+(`[supervisor] SeDebugPrivilege: removed` or `not held`), and `diagnose`
+checks the token.
 
 With `install.ps1`, the task runs as the account that runs the game server
 (detected at install), with a limited token, "run whether the user is logged
@@ -90,10 +91,14 @@ hosting panel, or Task Scheduler
 
 ## Network
 
-- Listens on **127.0.0.1:8081 only** (configurable): the replay viewer and its
-  JSON API, read-only. Nothing is exposed to the network. Note that on a
-  shared machine other local processes could reach that port; it serves only
-  finished replays and statistics.
+- Listens on **127.0.0.1:8081 only** by default (`--host` / `--port`): the
+  replay viewer and its JSON API, read-only, GET only. It serves finished
+  replays and statistics; a match still being played is never served. Note
+  that on a shared machine other local processes could reach that port.
+- `/health/deep` reports the game's process ID and the memory addresses the
+  reader resolved. It is for the machine itself. `serve --no-deep-health`
+  turns it off (it then answers 404 like any unknown path); use that
+  whenever the port is reachable from outside without a proxy in front.
 - Outbound: **none by default.** Only when enrolled with squadreader.com
   (`-EnrollToken`) AND publishing is switched on (`-Push`, or `push_enabled`
   in `sqreader.config.json`), finished matches (statistics and the replay
@@ -115,9 +120,16 @@ config file in it decides what the reader does anyway.
 ## Stopping and removal
 
 - Creating `state\sqreader.stop`, or Ctrl+C / Ctrl+Break to the supervisor,
-  stops it cleanly: it closes the current recording and exits within
-  seconds. `sqreaderctl.ps1 stop` does the same, and ends the task if it has
-  not stopped after 90 s.
+  stops it cleanly: it closes the current recording and exits. The
+  supervisor acts on the signal within half a second; the reader then
+  leaves its loop at the end of the tick in progress, closes the recording
+  (each frame is already on disk, so its size does not matter) and the
+  statistics database. Normally that is 1 to 3 seconds. The longest it can
+  take is about a minute, if the stop arrives while the reader is attaching
+  to a game that has just started (that step runs to completion first) or
+  while publishing is switched on and a push is in flight (given at most
+  15 s more). A force-kill timeout of 120 s is safe. `sqreaderctl.ps1 stop`
+  does the same, and ends the task if it has not stopped after 90 s.
 - `uninstall.ps1` stops it and removes the task; `-Purge` also deletes the
   data folders. Without the installer, deleting the folder removes
   everything.
