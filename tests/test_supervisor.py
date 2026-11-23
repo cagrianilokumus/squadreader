@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import signal
 import subprocess
 import sys
 import threading
@@ -123,6 +124,104 @@ def test_the_log_is_timestamped_and_rotated(tmp_path):
     last = path.read_text(encoding="utf-8").splitlines()[-1]
     assert last.endswith("line 29 " + "x" * 20)
     assert last[:4].isdigit() and last[19] == "Z", last   # 2026-11-19 10:00:00Z
+
+
+def test_the_log_file_is_echoed_to_the_console(tmp_path, capsys):
+    path = tmp_path / "sqreader.log"
+    log = supervisor.RotatingLog(path)
+    log.write_line("[supervisor] started")
+    log.write_line("Ünal killed Çağrı")          # not every console is UTF-8
+    log.close()
+    shown = capsys.readouterr().out.splitlines()
+    kept = path.read_text(encoding="utf-8").splitlines()
+    assert shown == kept and len(kept) == 2
+    assert kept[1].endswith("Ünal killed Çağrı")
+
+
+def test_the_console_echo_can_be_left_out(tmp_path, capsys):
+    log = supervisor.RotatingLog(tmp_path / "sqreader.log", echo=False)
+    log.write_line("only in the file")
+    log.close()
+    assert capsys.readouterr().out == ""
+
+
+def test_a_console_that_is_gone_does_not_stop_the_log(tmp_path, monkeypatch):
+    class Gone:
+        encoding = "utf-8"
+
+        def write(self, s):
+            raise OSError(22, "Invalid argument")
+
+        def flush(self):
+            pass
+    monkeypatch.setattr(sys, "stdout", Gone())
+    path = tmp_path / "sqreader.log"
+    log = supervisor.RotatingLog(path)
+    log.write_line("one")
+    log.write_line("two")
+    log.close()
+    assert len(path.read_text(encoding="utf-8").splitlines()) == 2
+
+
+_SILENT_UNTIL_STOP = """
+import os, sys, time
+print("child up", flush=True)
+stop = os.environ["SQREADER_STOP_FILE"]
+while not os.path.exists(stop):
+    time.sleep(0.05)
+print("clean exit", flush=True)
+"""
+
+
+def test_a_signal_is_acted_on_while_the_child_is_silent(tmp_path):
+    # How a hosting panel stops it: Ctrl+Break to the supervisor, whose
+    # handler writes the stop file. Python runs that handler on the main
+    # thread only, so a main thread stuck reading a quiet child's output
+    # never ran it, and the panel timed out and killed everything.
+    stop = tmp_path / "sqreader.stop"
+    log = Lines()
+    sig = signal.SIGINT
+    old = signal.signal(sig, lambda s, f: supervisor.request_stop(stop))
+    timer = threading.Timer(1.5, signal.raise_signal, [sig])
+    # Should the handler never run, stop anyway, so the test fails, not hangs.
+    backstop = threading.Timer(20.0, supervisor.request_stop, [stop])
+    timer.start()
+    backstop.start()
+    try:
+        t0 = time.monotonic()
+        rc = supervisor.run([PY, "-c", _SILENT_UNTIL_STOP], stop_file=stop,
+                            log=log)
+        took = time.monotonic() - t0
+    finally:
+        timer.cancel()
+        backstop.cancel()
+        signal.signal(sig, old)
+    assert rc == 0
+    assert "clean exit" in log.lines
+    assert took < 10, f"stopped {took:.1f}s after start (signal at 1.5s)"
+
+
+def test_the_control_folder_is_created_if_missing(tmp_path):
+    # A fresh copy of the package has no state\ folder; the first Ctrl+Break
+    # must still be able to write the stop file there.
+    stop = tmp_path / "state" / "sqreader.stop"
+    log = Lines()
+    timer = threading.Timer(1.0, supervisor.request_stop, [stop])
+    timer.start()
+    try:
+        rc = supervisor.run([PY, "-c", _WAITS_FOR_STOP], stop_file=stop, log=log)
+    finally:
+        timer.cancel()
+    assert rc == 0 and "clean exit" in log.lines
+
+
+def test_notes_are_logged_at_start(tmp_path):
+    stop = tmp_path / "sqreader.stop"
+    log = Lines()
+    stops_itself = "import os; open(os.environ['SQREADER_STOP_FILE'], 'w').close()"
+    supervisor.run([PY, "-c", stops_itself], stop_file=stop, log=log,
+                   notes=["SeDebugPrivilege: not held"])
+    assert "[supervisor] SeDebugPrivilege: not held" in log.lines
 
 
 def test_cli_refuses_to_supervise_nothing():

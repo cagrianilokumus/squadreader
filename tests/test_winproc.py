@@ -175,3 +175,55 @@ def test_handle_is_read_only(child):
                                           ctypes.byref(n))
         assert ctypes.get_last_error() == 5                # ACCESS_DENIED
         assert pm.read(addr, len(_MARKER)) == _MARKER
+
+
+# Each check runs in a fresh interpreter: removing a privilege is for good,
+# and the test runner's own token should stay as it was.
+_TOKEN_CHECK = """
+import subprocess, sys
+from sqreader import cli, winproc
+{body}
+"""
+
+
+def _in_child(body: str) -> str:
+    r = subprocess.run([sys.executable, "-c", _TOKEN_CHECK.format(body=body)],
+                       capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0, r.stderr
+    return r.stdout
+
+
+def test_a_privilege_is_removed_for_good_and_children_inherit_that():
+    # SeDebugPrivilege is held only by an elevated administrator; a privilege
+    # every token holds (disabled) shows the mechanism on any account.
+    out = _in_child("""
+held = winproc.token_privileges()
+name = next(p for p in ("SeTimeZonePrivilege", "SeShutdownPrivilege",
+                        "SeIncreaseWorkingSetPrivilege") if p in held)
+assert winproc.remove_privilege(name) is True
+assert name not in winproc.token_privileges()
+assert winproc.remove_privilege(name) is False       # nothing left to remove
+child = subprocess.run([sys.executable, "-c",
+    "from sqreader import winproc; print(winproc.token_privileges())"],
+    capture_output=True, text=True).stdout
+assert name not in child, child
+print("ok")
+""")
+    assert out.strip() == "ok"
+
+
+def test_every_command_starts_without_the_debug_privilege():
+    out = _in_child("""
+cli.main(["version"])
+print(cli.DEBUG_PRIVILEGE_AT_START)
+assert winproc.DEBUG_PRIVILEGE not in winproc.token_privileges()
+""")
+    assert out.strip().splitlines()[-1] in ("removed", "not held")
+
+
+def test_a_refused_open_asks_for_the_games_account_not_an_administrator():
+    # PID 4 is the System process: never readable by a normal account, and
+    # without SeDebugPrivilege not by an administrator either.
+    winproc.drop_debug_privilege()
+    with pytest.raises(PermissionError, match="same Windows account"):
+        winproc.open_for_read(4)

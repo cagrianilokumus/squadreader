@@ -194,6 +194,14 @@ def _api() -> Any:
         wintypes.HANDLE, wintypes.BOOL, ctypes.POINTER(TOKEN_PRIVILEGES),
         wintypes.DWORD, ctypes.c_void_p, ctypes.c_void_p]
     advapi32.AdjustTokenPrivileges.restype = wintypes.BOOL
+    advapi32.GetTokenInformation.argtypes = [
+        wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD,
+        ctypes.POINTER(wintypes.DWORD)]
+    advapi32.GetTokenInformation.restype = wintypes.BOOL
+    advapi32.LookupPrivilegeNameW.argtypes = [
+        wintypes.LPCWSTR, ctypes.POINTER(LUID), wintypes.LPWSTR,
+        ctypes.POINTER(wintypes.DWORD)]
+    advapi32.LookupPrivilegeNameW.restype = wintypes.BOOL
 
     api = SimpleNamespace(
         ctypes=ctypes, wintypes=wintypes,
@@ -208,43 +216,97 @@ def _api() -> Any:
 
 # -- privileges -----------------------------------------------------------------
 
-_debug_privilege_tried = False
+DEBUG_PRIVILEGE = "SeDebugPrivilege"
+_TOKEN_ADJUST_PRIVILEGES = 0x0020
+_TOKEN_QUERY = 0x0008
+_TOKEN_PRIVILEGES_CLASS = 3            # TOKEN_INFORMATION_CLASS.TokenPrivileges
+_SE_PRIVILEGE_REMOVED = 0x00000004
+_ERROR_NOT_ALL_ASSIGNED = 1300
 
 
-def _enable_debug_privilege() -> bool:
-    """Turn on SeDebugPrivilege for this process, if the token holds it.
-
-    An elevated administrator (or the LocalSystem service account) holds the
-    privilege but has it disabled by default, and without it OpenProcess on a
-    game started by ANOTHER user is refused. This only flips the switch on a
-    privilege the account already has; it grants nothing new. Tried once.
-    """
-    global _debug_privilege_tried
-    if _debug_privilege_tried:
-        return False
-    _debug_privilege_tried = True
+def token_privileges() -> list[str]:
+    """Names of the privileges THIS process's token holds, enabled or not."""
     a = _api()
-    TOKEN_ADJUST_PRIVILEGES, TOKEN_QUERY = 0x0020, 0x0008
-    SE_PRIVILEGE_ENABLED = 0x00000002
-    token = a.wintypes.HANDLE()
-    if not a.advapi32.OpenProcessToken(
-            a.k32.GetCurrentProcess(), TOKEN_ADJUST_PRIVILEGES | TOKEN_QUERY,
-            a.ctypes.byref(token)):
-        return False
+    ct, wt = a.ctypes, a.wintypes
+    token = wt.HANDLE()
+    if not a.advapi32.OpenProcessToken(a.k32.GetCurrentProcess(), _TOKEN_QUERY,
+                                       ct.byref(token)):
+        raise OSError(errno.EIO, f"OpenProcessToken failed: winerror "
+                                 f"{ct.get_last_error()}")
     try:
-        luid = a.LUID()
-        if not a.advapi32.LookupPrivilegeValueW(
-                None, "SeDebugPrivilege", a.ctypes.byref(luid)):
-            return False
-        tp = a.TOKEN_PRIVILEGES(1, luid, SE_PRIVILEGE_ENABLED)
-        if not a.advapi32.AdjustTokenPrivileges(
-                token, False, a.ctypes.byref(tp), 0, None, None):
-            return False
-        # AdjustTokenPrivileges "succeeds" with ERROR_NOT_ALL_ASSIGNED (1300)
-        # when the token does not hold the privilege at all.
-        return a.ctypes.get_last_error() == 0
+        need = wt.DWORD(0)
+        a.advapi32.GetTokenInformation(token, _TOKEN_PRIVILEGES_CLASS, None, 0,
+                                       ct.byref(need))
+        buf = ct.create_string_buffer(max(need.value, 4))
+        if not a.advapi32.GetTokenInformation(
+                token, _TOKEN_PRIVILEGES_CLASS, buf, len(buf), ct.byref(need)):
+            raise OSError(errno.EIO, f"GetTokenInformation failed: winerror "
+                                     f"{ct.get_last_error()}")
     finally:
         a.k32.CloseHandle(token)
+    # TOKEN_PRIVILEGES { DWORD Count; LUID_AND_ATTRIBUTES Privileges[Count] },
+    # each entry a 12-byte { LUID (8); DWORD Attributes }.
+    count = int.from_bytes(buf.raw[0:4], "little")
+    names: list[str] = []
+    name = ct.create_unicode_buffer(64)
+    for i in range(count):
+        luid = a.LUID.from_buffer_copy(buf.raw, 4 + 12 * i)
+        n = wt.DWORD(len(name))
+        if a.advapi32.LookupPrivilegeNameW(None, ct.byref(luid), name,
+                                           ct.byref(n)):
+            names.append(name.value)
+    return names
+
+
+def remove_privilege(privilege: str) -> bool:
+    """Remove ``privilege`` from THIS process's token for good.
+
+    SE_PRIVILEGE_REMOVED takes it out of the token entirely, not just
+    disabled: nothing in this process can switch it back on, and every
+    process started from here on inherits the token without it. Returns True
+    if the token held it and it is now gone, False if it was never there.
+    Raises OSError if the token could not be changed.
+    """
+    a = _api()
+    ct, wt = a.ctypes, a.wintypes
+    token = wt.HANDLE()
+    if not a.advapi32.OpenProcessToken(
+            a.k32.GetCurrentProcess(), _TOKEN_ADJUST_PRIVILEGES | _TOKEN_QUERY,
+            ct.byref(token)):
+        raise OSError(errno.EIO, f"OpenProcessToken failed: winerror "
+                                 f"{ct.get_last_error()}")
+    try:
+        luid = a.LUID()
+        if not a.advapi32.LookupPrivilegeValueW(None, privilege,
+                                                ct.byref(luid)):
+            raise OSError(errno.EINVAL, f"unknown privilege {privilege}: "
+                                        f"winerror {ct.get_last_error()}")
+        tp = a.TOKEN_PRIVILEGES(1, luid, _SE_PRIVILEGE_REMOVED)
+        ct.set_last_error(0)
+        if not a.advapi32.AdjustTokenPrivileges(
+                token, False, ct.byref(tp), 0, None, None):
+            raise OSError(errno.EIO, f"AdjustTokenPrivileges failed: winerror "
+                                     f"{ct.get_last_error()}")
+        # It "succeeds" with ERROR_NOT_ALL_ASSIGNED when the token does not
+        # hold the privilege at all: nothing to remove.
+        return ct.get_last_error() != _ERROR_NOT_ALL_ASSIGNED
+    finally:
+        a.k32.CloseHandle(token)
+
+
+def drop_debug_privilege() -> str:
+    """Take SeDebugPrivilege out of this process's token, if it is there.
+
+    The reader never needs it: it reads a game that runs under its own
+    account, which Windows allows without any privilege. Held, it would let
+    the process open any process on the machine, so it is removed at startup
+    (see cli.main) before anything else runs. Returns what happened, for the
+    log: "removed", "not held", or "could not remove: ...".
+    """
+    try:
+        return "removed" if remove_privilege(DEBUG_PRIVILEGE) else "not held"
+    except OSError as e:
+        return f"could not remove: {e}"
 
 
 # -- handles --------------------------------------------------------------------
@@ -255,18 +317,13 @@ def _open(pid: int, access: int) -> int:
     if h:
         return int(h)
     err = a.ctypes.get_last_error()
-    if err == ERROR_ACCESS_DENIED and _enable_debug_privilege():
-        h = a.k32.OpenProcess(access, False, pid)
-        if h:
-            return int(h)
-        err = a.ctypes.get_last_error()
     if err == ERROR_INVALID_PARAMETER:
         raise FileNotFoundError(errno.ENOENT, f"no such process: {pid}")
     if err == ERROR_ACCESS_DENIED:
         raise PermissionError(
             errno.EACCES,
-            f"OpenProcess({pid}) refused: run the reader as the same user as "
-            f"the game, or as an administrator")
+            f"OpenProcess({pid}) refused: run the reader under the same "
+            f"Windows account as the game")
     raise OSError(errno.EIO, f"OpenProcess({pid}) failed: winerror {err}")
 
 
@@ -711,6 +768,7 @@ __all__ = [
     "ProcEntry",
     "close_handle",
     "contain_this_process",
+    "drop_debug_privilege",
     "kill_with_this_process",
     "process_user",
     "command_line",
@@ -721,4 +779,6 @@ __all__ = [
     "open_shared_fd",
     "query_regions",
     "read",
+    "remove_privilege",
+    "token_privileges",
 ]

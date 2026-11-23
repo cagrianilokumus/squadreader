@@ -33,6 +33,9 @@ from . import __version__, config, elo
 # logged so a heavy detector is visible before it starts costing ticks.
 _PLUGIN_BUDGET_MS = 250.0
 
+# How long a clean shutdown waits for its last push to central to finish.
+_SHUTDOWN_PUSH_SEC = 15.0
+
 
 def _target_alive(pid: int) -> bool:
     """True while the target process still exists. When Squad restarts
@@ -1146,7 +1149,11 @@ def cmd_serve(args: argparse.Namespace) -> int:
                               icons_dir=icons_dir,
                               sqmaps_dir=sqmaps_dir,
                               frontend_dir=frontend_dir,
-                              health_provider=_deep_health,
+                              # --no-deep-health: an address the public can
+                              # reach must not hand out the game's pid and
+                              # memory addresses (see _handle_health_deep).
+                              health_provider=(None if args.no_deep_health
+                                               else _deep_health),
                               # 15 missed ticks is far past jitter and well into
                               # "the producer is wedged", with a 30s floor so a
                               # slow cadence doesn't make /health twitchy.
@@ -1154,7 +1161,8 @@ def cmd_serve(args: argparse.Namespace) -> int:
                               cors_origin=args.cors_origin,
                               stats_db=stats_db_path)
     period = 1.0 / args.hz
-    feature_list = ["/health"]
+    feature_list = ["/health"] + ([] if args.no_deep_health
+                                  else ["/health/deep"])
     if recordings_dir:
         feature_list.append("/api/recordings")
     if icons_dir:
@@ -1554,9 +1562,13 @@ def cmd_serve(args: argparse.Namespace) -> int:
                       file=sys.stderr)
         # Best-effort: push whatever finalized before we exit — unless a flush
         # is already running beside us on the same queue; whatever it has not
-        # sent stays queued for the next start.
+        # sent stays queued for the next start. It gets _SHUTDOWN_PUSH_SEC, not
+        # however long a replay upload takes (about a minute per 300 MB): a
+        # host that ends us after a timeout must be able to size that timeout.
+        # Cut short, the upload is simply not marked sent and goes next start.
         if not _flush_running():
-            _flush_push()
+            _flush_push_soon()
+            _flush_thread[0].join(_SHUTDOWN_PUSH_SEC)
         if placer_cache_path is not None:
             _save_placer_cache(caches, placer_cache_path)  # keep placers
         srv.shutdown()
@@ -2204,8 +2216,11 @@ def cmd_supervise(args: argparse.Namespace) -> int:
         # Ctrl+C / Ctrl+Break / SIGTERM: stop the child the clean way.
         supervisor.request_stop(stop_file)
     _install_stop_handlers(_on_signal)
+    notes = ([f"SeDebugPrivilege: {DEBUG_PRIVILEGE_AT_START}"]
+             if DEBUG_PRIVILEGE_AT_START is not None else [])
     return supervisor.run([*_self_command(), *child], stop_file=stop_file,
-                          log=log, cpu_percent_of_one_core=args.cpu_limit or None,
+                          log=log, notes=notes,
+                          cpu_percent_of_one_core=args.cpu_limit or None,
                           retention=retention,
                           retention_every=args.retention_every_hours * 3600)
 
@@ -2901,6 +2916,12 @@ def build_parser() -> argparse.ArgumentParser:
                               "config}}. Plugins run inside the tick loop and "
                               "write alerts to --stats-db (which is therefore "
                               "required for them to do anything).")
+    p_serve.add_argument("--no-deep-health", action="store_true",
+                         help="turn /health/deep off (it then answers 404). It "
+                              "shows the game's pid and memory addresses and is "
+                              "meant for the machine itself; use this whenever "
+                              "--host is an address others can reach without a "
+                              "proxy in front.")
     p_serve.add_argument("--cors-origin", default="",
                          help="send Access-Control-Allow-Origin with this value. "
                               "Off by default: the viewer is same-origin in every "
@@ -2992,7 +3013,9 @@ def build_parser() -> argparse.ArgumentParser:
              "exits, log to a rotating file, cap its CPU, stop it cleanly via "
              "a stop file. How the Windows package runs the reader.")
     p_sup.add_argument("--log-file", type=Path,
-                       help="timestamped, size-rotated log (default: stdout)")
+                       help="timestamped, size-rotated log; every line also goes "
+                            "to stdout, for a panel's console view "
+                            "(default: stdout only)")
     p_sup.add_argument("--log-max-mb", type=float, default=20.0,
                        help="rotate the log at this size (default 20)")
     p_sup.add_argument("--log-keep", type=int, default=5,
@@ -3114,7 +3137,20 @@ def build_parser() -> argparse.ArgumentParser:
     return ap
 
 
+#: What main() did with SeDebugPrivilege on Windows ("removed", "not held",
+#: "could not remove: ..."); None elsewhere. Logged by supervise and diagnose.
+DEBUG_PRIVILEGE_AT_START: str | None = None
+
+
 def main(argv: Sequence[str] | None = None) -> int:
+    global DEBUG_PRIVILEGE_AT_START
+    if sys.platform == "win32":
+        # First thing, before any command runs: the reader only ever reads a
+        # game under its own account and never needs SeDebugPrivilege, so an
+        # account that holds it (an administrator, LocalSystem) gives it up.
+        # Children (serve, the build worker) inherit the token without it.
+        from . import winproc
+        DEBUG_PRIVILEGE_AT_START = winproc.drop_debug_privilege()
     ap = build_parser()
     args = ap.parse_args(argv)
     return args.func(args)

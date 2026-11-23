@@ -197,6 +197,13 @@ def _environment(r: Report) -> None:
     admin = _is_admin()
     r.add(INFO, "administrator" if sys.platform == "win32" else "root",
           {True: "yes", False: "no", None: "unknown"}[admin])
+    if sys.platform == "win32":
+        def debug_privilege() -> tuple[str, Any]:
+            from . import winproc
+            if winproc.DEBUG_PRIVILEGE in winproc.token_privileges():
+                return WARN, "still in this process's token (could not remove)"
+            return OK, "not in this process's token (dropped at startup if held)"
+        r.check("SeDebugPrivilege", debug_privilege)
 
     def disk() -> tuple[str, Any]:
         free_gb = shutil.disk_usage(Path.cwd()).free / 1e9
@@ -264,14 +271,15 @@ def _game_process(r: Report, proc: str, pid: int | None) -> int | None:
         same = _same_user(me, owner)
         if same:
             r.add(OK, "game runs as", f"{owner} (same account as the reader)")
-        elif _is_admin():
+        elif _is_admin() and sys.platform != "win32":
             r.add(OK, "game runs as",
-                  f"{owner or 'unknown'} (reader is elevated, so it may read it)")
+                  f"{owner or 'unknown'} (reader runs as root, so it may read it)")
         else:
             r.add(WARN, "game runs as",
                   f"{owner or 'unknown (not visible to this account)'}; the "
-                  f"reader runs as {me}. Windows only lets the same account "
-                  f"or an administrator read the game's memory"
+                  f"reader runs as {me}. The reader gives up SeDebugPrivilege "
+                  f"at startup, so Windows lets only the game's own account "
+                  f"read its memory"
                   if sys.platform == "win32" else
                   f"{owner or 'unknown'}; the reader runs as {me} without root")
     return pid
@@ -289,7 +297,9 @@ def _memory_access(r: Report, proc: str, pid: int | None) -> Any:
         maps = pm.maps
     except PermissionError as e:
         r.add(FAIL, "open the game", f"{_describe(e)}. Run the reader under "
-                                      f"the game's account or as administrator")
+                                      f"the game's account"
+                                      + ("" if sys.platform == "win32"
+                                         else " or as root"))
         return None
     except Exception as e:  # noqa: BLE001
         r.add(FAIL, "open the game", _describe(e))
