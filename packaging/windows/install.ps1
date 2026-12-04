@@ -224,6 +224,18 @@ if (Get-ScheduledTask -TaskName $cfg.RetentionTask -ErrorAction SilentlyContinue
     Write-Sqr "removed the old task $($cfg.RetentionTask)"
 }
 
+# Re-installed under another -ServerId: the previous install's task was only
+# stopped above. Left registered, it would start a second reader on this
+# folder at the next boot.
+if ($previous -and $previous.TaskName -and $previous.TaskName -ne $cfg.TaskName) {
+    foreach ($name in @($previous.TaskName, $previous.RetentionTask)) {
+        if ($name -and (Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue)) {
+            Unregister-ScheduledTask -TaskName $name -Confirm:$false
+            Write-Sqr "removed the previous install's task $name"
+        }
+    }
+}
+
 Write-Utf8NoBom $SqrSettings (($cfg | ConvertTo-Json) + "`n")
 
 # --- 10. start ---------------------------------------------------------------------------------------
