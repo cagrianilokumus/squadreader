@@ -37,6 +37,31 @@ game port of the server to read (its `Port=` argument):
 { "squad_port": 11271, "server_id": "bluefang" }
 ```
 
+Publishing finished matches to squadreader.com is off until it is switched
+on. To switch it on without running a command on the machine:
+
+1. add two keys to `sqreader.config.json`:
+
+   ```json
+   { "squad_port": 11271, "server_id": "bluefang",
+     "central_url": "https://squadreader.com", "push_enabled": true }
+   ```
+
+   `central_url` is required when the reader was built from source: only a
+   release build carries the address in itself. Without it the enrolment fails
+   with `no central URL`;
+2. put the enrolment token from the squadreader.com setup page in
+   `state\enroll-token.txt`;
+3. create an empty `state\sqreader.restart` (or restart the process).
+
+The log then shows `[enroll] enrolling from enroll-token.txt`,
+`enrolled as agent_id=…` and `central push -> https://squadreader.com`, and the
+token file is gone. The credentials are kept in `.env.agent` in this folder.
+
+To enrol again (a new token, or every push failing with `HTTP 401`), first
+rename `.env.agent` aside, then repeat steps 2 and 3: while `.env.agent`
+exists, a token file is ignored and renamed `enroll-token.txt.ignored`.
+
 What the panel needs to know:
 
 | | |
