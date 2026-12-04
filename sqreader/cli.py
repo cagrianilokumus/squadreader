@@ -3142,8 +3142,29 @@ def build_parser() -> argparse.ArgumentParser:
 DEBUG_PRIVILEGE_AT_START: str | None = None
 
 
+def _write_lines_for_the_supervisor() -> None:
+    """Under `supervise`, write output as the supervisor reads it.
+
+    The supervisor reads the child's pipe as UTF-8, line by line, with each
+    line stamped when it arrives. It asks for that with PYTHONIOENCODING and
+    PYTHONUNBUFFERED, but a frozen build (PyInstaller, Nuitka) ignores PYTHON*
+    variables. Its stdout then wrote in the ANSI code page, so `…` and `—`
+    reached the log as U+FFFD, and was block-buffered, so a print could reach
+    the log hours late, stamped with the time it arrived. Set both here.
+    """
+    if not os.environ.get("SQREADER_STOP_FILE"):
+        return
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace",  # type: ignore[union-attr]
+                               line_buffering=True)
+        except (AttributeError, ValueError, OSError):
+            pass
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     global DEBUG_PRIVILEGE_AT_START
+    _write_lines_for_the_supervisor()
     if sys.platform == "win32":
         # First thing, before any command runs: the reader only ever reads a
         # game under its own account and never needs SeDebugPrivilege, so an

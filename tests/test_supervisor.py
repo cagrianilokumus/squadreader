@@ -201,6 +201,47 @@ def test_a_signal_is_acted_on_while_the_child_is_silent(tmp_path):
     assert took < 10, f"stopped {took:.1f}s after start (signal at 1.5s)"
 
 
+_PRINTS_LIKE_A_FROZEN_BUILD = """
+import os, sys, time
+sys.path.insert(0, sys.argv[1])
+from sqreader import cli
+cli._write_lines_for_the_supervisor()
+print("enrolled \\u2026 ok \\u2014 done")      # no flush, as cmd_enroll prints
+stop = os.environ["SQREADER_STOP_FILE"]
+while not os.path.exists(stop):
+    time.sleep(0.05)
+"""
+
+
+def test_a_frozen_child_s_lines_arrive_whole_and_at_once(tmp_path):
+    # A PyInstaller / Nuitka build ignores PYTHONIOENCODING and
+    # PYTHONUNBUFFERED, as `python -E` does. On a live server its `…` reached
+    # the log as U+FFFD, and an enrolment's lines turned up 20 hours late,
+    # when the child exited. The child sets both up itself now.
+    stop = tmp_path / "sqreader.stop"
+    log = Lines()
+    seen_while_running = threading.Event()
+    want = "enrolled … ok — done"
+
+    class Watch(Lines):
+        def write_line(self, text):
+            log.write_line(text)
+            if text == want and not stop.exists():
+                seen_while_running.set()
+                supervisor.request_stop(stop)
+
+    backstop = threading.Timer(15.0, supervisor.request_stop, [stop])
+    backstop.start()
+    try:
+        rc = supervisor.run([PY, "-E", "-c", _PRINTS_LIKE_A_FROZEN_BUILD,
+                             str(REPO)], stop_file=stop, log=Watch())
+    finally:
+        backstop.cancel()
+    assert rc == 0
+    assert want in log.lines, log.lines
+    assert seen_while_running.is_set(), "the line only came when the child ended"
+
+
 def test_the_control_folder_is_created_if_missing(tmp_path):
     # A fresh copy of the package has no state\ folder; the first Ctrl+Break
     # must still be able to write the stop file there.
