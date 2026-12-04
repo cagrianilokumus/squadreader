@@ -565,8 +565,9 @@ def _make_handler(
                 self.send_error(404, "no such endpoint")
                 return
             if health_provider is None:
-                self.send_error(404, "deep health disabled "
-                                "(no health provider wired)")
+                # Turned off (`serve --no-deep-health`) or never wired. The
+                # same answer as any unknown path, so a probe learns nothing.
+                self.send_error(404, "no such endpoint")
                 return
             try:
                 payload = health_provider()
