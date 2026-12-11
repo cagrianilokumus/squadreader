@@ -2274,6 +2274,41 @@ def cmd_version(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_custom_map(args: argparse.Namespace) -> int:
+    from . import custom_maps
+    folder = Path(args.sqmaps_dir or "sqmaps").expanduser()
+
+    if args.custom_map_cmd == "add":
+        try:
+            m = custom_maps.add(folder, args.name, Path(args.image).expanduser(),
+                                custom_maps.parse_point(args.top_left),
+                                custom_maps.parse_point(args.bottom_right),
+                                replace=args.replace)
+        except custom_maps.CustomMapError as e:
+            print(f"custom-map: {e}", file=sys.stderr)
+            return 2
+        print(f"added {args.name!r} as {m['texture']}")
+        return 0
+
+    if args.custom_map_cmd == "remove":
+        if custom_maps.remove(folder, args.name):
+            print(f"removed {args.name!r}")
+            return 0
+        print(f"custom-map: {args.name!r} not found", file=sys.stderr)
+        return 1
+
+    maps = custom_maps.load(folder)
+    if args.json:
+        print(json.dumps(maps, indent=2, ensure_ascii=False))
+        return 0
+    if not maps:
+        print("no custom maps")
+    for name, m in sorted(maps.items()):
+        tl, br = m["topLeft"], m["bottomRight"]
+        print(f"{name}\t{m['texture']}\t({tl['x']:g},{tl['y']:g}) ({br['x']:g},{br['y']:g})")
+    return 0
+
+
 def cmd_retention(args: argparse.Namespace) -> int:
     """Prune old recordings so the disk cannot fill.
 
@@ -2785,6 +2820,23 @@ def build_parser() -> argparse.ArgumentParser:
                             "recordings, whatever the free-space policy says")
     p_ret.add_argument("--dry-run", action="store_true")
     p_ret.set_defaults(func=cmd_retention)
+
+    p_cm = sub.add_parser("custom-map", help="minimaps for modded maps")
+    cm = p_cm.add_subparsers(dest="custom_map_cmd", required=True)
+    p_add = cm.add_parser("add", help="add a custom map")
+    p_add.add_argument("name", help="map name as it appears in the replay")
+    p_add.add_argument("--image", required=True, help="PNG, JPEG or WebP")
+    p_add.add_argument("--top-left", required=True, metavar="X,Y",
+                       help="use --top-left=-1000,-1000 for negative values")
+    p_add.add_argument("--bottom-right", required=True, metavar="X,Y")
+    p_add.add_argument("--replace", action="store_true")
+    p_ls = cm.add_parser("list", help="list custom maps")
+    p_ls.add_argument("--json", action="store_true")
+    p_rm = cm.add_parser("remove", help="remove a custom map")
+    p_rm.add_argument("name")
+    for p in (p_add, p_ls, p_rm):
+        p.add_argument("--sqmaps-dir", type=Path, help="default: ./sqmaps")
+    p_cm.set_defaults(func=cmd_custom_map)
     return ap
 
 
