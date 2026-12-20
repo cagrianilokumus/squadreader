@@ -6,6 +6,11 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- `scripts/fetch_capzones.py --only` (and `--limit`) wrote just the layers it
+  had processed and dropped every other layer from `capzones.json`. A filtered
+  run now adds to the file; only a full run rebuilds it.
+
 ## [1.4.10] - 2026-10-18
 
 ### Added
