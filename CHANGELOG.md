@@ -6,6 +6,17 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Oskil River, the map Squad 10.7 brings. Its nine layers (AAS, RAAS and
+  Invasion v1/v2, Skirmish v1, Seed v1/v2) get bounds, objectives and the
+  minimap, all taken from SquadCalc like the other maps. Its Automation layer
+  is not on SquadCalc; a replay of it still finds the map by its name.
+
+### Fixed
+- `scripts/fetch_capzones.py --only` (and `--limit`) wrote just the layers it
+  had processed and dropped every other layer from `capzones.json`. A filtered
+  run now adds to the file; only a full run rebuilds it.
+
 ## [1.4.10] - 2026-10-18
 
 ### Added

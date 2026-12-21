@@ -3177,6 +3177,132 @@
     "mapId": "Narva",
     "mapName": "Narva"
   },
+  "Oskil River AAS v1": {
+    "topLeft": {
+      "x": -170000,
+      "y": -180000
+    },
+    "bottomRight": {
+      "x": 170000,
+      "y": 160000
+    },
+    "texture": "OskilRiver_Minimap",
+    "gameMode": "AAS",
+    "mapId": "OskilRiver",
+    "mapName": "Oskil River"
+  },
+  "Oskil River AAS v2": {
+    "topLeft": {
+      "x": -170000,
+      "y": -180000
+    },
+    "bottomRight": {
+      "x": 170000,
+      "y": 160000
+    },
+    "texture": "OskilRiver_Minimap",
+    "gameMode": "AAS",
+    "mapId": "OskilRiver",
+    "mapName": "Oskil River"
+  },
+  "Oskil River Invasion v1": {
+    "topLeft": {
+      "x": -170000,
+      "y": -180000
+    },
+    "bottomRight": {
+      "x": 170000,
+      "y": 160000
+    },
+    "texture": "OskilRiver_Minimap",
+    "gameMode": "Invasion",
+    "mapId": "OskilRiver",
+    "mapName": "Oskil River"
+  },
+  "Oskil River Invasion v2": {
+    "topLeft": {
+      "x": -170000,
+      "y": -180000
+    },
+    "bottomRight": {
+      "x": 170000,
+      "y": 160000
+    },
+    "texture": "OskilRiver_Minimap",
+    "gameMode": "Invasion",
+    "mapId": "OskilRiver",
+    "mapName": "Oskil River"
+  },
+  "Oskil River RAAS v1": {
+    "topLeft": {
+      "x": -170000,
+      "y": -180000
+    },
+    "bottomRight": {
+      "x": 170000,
+      "y": 160000
+    },
+    "texture": "OskilRiver_Minimap",
+    "gameMode": "RAAS",
+    "mapId": "OskilRiver",
+    "mapName": "Oskil River"
+  },
+  "Oskil River RAAS v2": {
+    "topLeft": {
+      "x": -170000,
+      "y": -180000
+    },
+    "bottomRight": {
+      "x": 170000,
+      "y": 160000
+    },
+    "texture": "OskilRiver_Minimap",
+    "gameMode": "RAAS",
+    "mapId": "OskilRiver",
+    "mapName": "Oskil River"
+  },
+  "Oskil River Seed v1": {
+    "topLeft": {
+      "x": -170000,
+      "y": -180000
+    },
+    "bottomRight": {
+      "x": 170000,
+      "y": 160000
+    },
+    "texture": "OskilRiver_Minimap",
+    "gameMode": "Seed",
+    "mapId": "OskilRiver",
+    "mapName": "Oskil River"
+  },
+  "Oskil River Seed v2": {
+    "topLeft": {
+      "x": -170000,
+      "y": -180000
+    },
+    "bottomRight": {
+      "x": 170000,
+      "y": 160000
+    },
+    "texture": "OskilRiver_Minimap",
+    "gameMode": "Seed",
+    "mapId": "OskilRiver",
+    "mapName": "Oskil River"
+  },
+  "Oskil River Skirmish v1": {
+    "topLeft": {
+      "x": -170000,
+      "y": -180000
+    },
+    "bottomRight": {
+      "x": 170000,
+      "y": 160000
+    },
+    "texture": "OskilRiver_Minimap",
+    "gameMode": "Skirmish",
+    "mapId": "OskilRiver",
+    "mapName": "Oskil River"
+  },
   "Raiders on the Storm": {
     "topLeft": {
       "x": -200000.0,

@@ -71,7 +71,8 @@ def main() -> int:
     ap.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR,
                     help="raw-response cache dir (gitignored)")
     ap.add_argument("--only", default=None,
-                    help="only process layers whose display name contains this substring")
+                    help="only process layers whose display name contains this substring; "
+                         "the other layers already in capzones.json are kept")
     ap.add_argument("--limit", type=int, default=None,
                     help="stop after N layers (smoke test)")
     ap.add_argument("--refresh", action="store_true",
@@ -102,7 +103,11 @@ def main() -> int:
     if args.limit is not None:
         layers = layers[:args.limit]
 
+    # A filtered run adds to the existing file; only a full run rebuilds it.
+    out_path = data_dir / "capzones.json"
     out: dict[str, list[dict]] = {}
+    if args.only or args.limit is not None:
+        out = _load_json(out_path) or {}
     n_fetched = n_cached = n_empty = n_404 = n_err = 0
     total_zones = total_shapes = 0
 
@@ -156,7 +161,6 @@ def main() -> int:
     not_found_path.write_text(json.dumps(sorted(not_found)), encoding="utf-8")
 
     # Write capzones.json: display-name keyed, sorted, pretty (diff-friendly).
-    out_path = data_dir / "capzones.json"
     out_path.write_text(
         json.dumps({k: out[k] for k in sorted(out)}, ensure_ascii=False,
                    indent=1, sort_keys=False) + "\n", encoding="utf-8")
