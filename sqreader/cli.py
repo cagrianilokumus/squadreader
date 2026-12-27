@@ -2277,6 +2277,11 @@ def cmd_version(args: argparse.Namespace) -> int:
 def cmd_custom_map(args: argparse.Namespace) -> int:
     from . import custom_maps
     folder = Path(args.sqmaps_dir or "sqmaps").expanduser()
+    if not args.sqmaps_dir and not folder.is_dir():
+        # Creating one here would report success for a map no server reads.
+        print("custom-map: no ./sqmaps here; pass the server's --sqmaps-dir "
+              "(e.g. /opt/sqreader/sqmaps)", file=sys.stderr)
+        return 2
 
     if args.custom_map_cmd == "add":
         try:
@@ -2284,14 +2289,19 @@ def cmd_custom_map(args: argparse.Namespace) -> int:
                                 custom_maps.parse_point(args.top_left),
                                 custom_maps.parse_point(args.bottom_right),
                                 replace=args.replace)
-        except custom_maps.CustomMapError as e:
+        except (custom_maps.CustomMapError, OSError) as e:
             print(f"custom-map: {e}", file=sys.stderr)
             return 2
-        print(f"added {args.name!r} as {m['texture']}")
+        print(f"added {args.name!r} as {m['texture']} in {folder.resolve()}")
         return 0
 
     if args.custom_map_cmd == "remove":
-        if custom_maps.remove(folder, args.name):
+        try:
+            removed = custom_maps.remove(folder, args.name)
+        except (custom_maps.CustomMapError, OSError) as e:
+            print(f"custom-map: {e}", file=sys.stderr)
+            return 2
+        if removed:
             print(f"removed {args.name!r}")
             return 0
         print(f"custom-map: {args.name!r} not found", file=sys.stderr)
@@ -2835,7 +2845,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_rm = cm.add_parser("remove", help="remove a custom map")
     p_rm.add_argument("name")
     for p in (p_add, p_ls, p_rm):
-        p.add_argument("--sqmaps-dir", type=Path, help="default: ./sqmaps")
+        p.add_argument("--sqmaps-dir", type=Path,
+                       help="the server's --sqmaps-dir (default: ./sqmaps if it exists)")
     p_cm.set_defaults(func=cmd_custom_map)
     return ap
 

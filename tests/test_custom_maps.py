@@ -72,6 +72,61 @@ def test_duplicate_needs_replace(tmp_path, img):
     assert reg["sumari_mod"]["bottomRight"] == {"x": 5.0, "y": 5.0}
 
 
+def test_replace_with_the_registered_image_keeps_it(tmp_path, img):
+    """Changing only the bounds: the image passed in is the stored one."""
+    d = tmp_path / "sqmaps"
+    cm.add(d, "Sumari Mod", img, TL, BR)
+    stored = d / "custom_sumari_mod.png"
+    cm.add(d, "Sumari Mod", stored, {"x": 0, "y": 0}, {"x": 5, "y": 5}, replace=True)
+    assert stored.read_bytes() == PNG
+    assert cm.load(d)["Sumari Mod"]["bottomRight"] == {"x": 5.0, "y": 5.0}
+
+
+def test_replace_with_another_format_drops_the_old_file(tmp_path, img):
+    d = tmp_path / "sqmaps"
+    cm.add(d, "Sumari Mod", img, TL, BR)
+    webp = tmp_path / "new.webp"
+    webp.write_bytes(WEBP)
+    cm.add(d, "Sumari Mod", webp, TL, BR, replace=True)
+    assert sorted(p.name for p in d.iterdir()) == ["custom_maps.json", "custom_sumari_mod.webp"]
+
+
+def test_failed_copy_keeps_the_old_map(tmp_path, img, monkeypatch):
+    d = tmp_path / "sqmaps"
+    cm.add(d, "Sumari Mod", img, TL, BR)
+    before = cm.load(d)
+
+    def full_disk(_src, dst):
+        dst.write_bytes(b"half")
+        raise OSError("No space left on device")
+
+    monkeypatch.setattr(cm.shutil, "copyfile", full_disk)
+    with pytest.raises(OSError):
+        cm.add(d, "Sumari Mod", img, {"x": 0, "y": 0}, {"x": 5, "y": 5}, replace=True)
+    assert cm.load(d) == before
+    assert (d / "custom_sumari_mod.png").read_bytes() == PNG
+    assert not list(d.glob("*.tmp"))
+
+
+@pytest.mark.parametrize("text", ["{not json", "[]"])
+def test_broken_registry_is_not_overwritten(tmp_path, img, text):
+    reg = tmp_path / cm.REGISTRY_FILE
+    reg.write_text(text)
+    with pytest.raises(cm.CustomMapError, match="not overwriting"):
+        cm.add(tmp_path, "X", img, TL, BR)
+    with pytest.raises(cm.CustomMapError, match="not overwriting"):
+        cm.remove(tmp_path, "X")
+    assert reg.read_text() == text
+
+
+def test_cli_without_a_sqmaps_folder_asks_for_one(tmp_path, img, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    assert cli_main(["custom-map", "add", "X", "--image", str(img),
+                     "--top-left", "0,0", "--bottom-right", "5,5"]) == 2
+    assert "--sqmaps-dir" in capsys.readouterr().err
+    assert not (tmp_path / "sqmaps").exists()
+
+
 def test_remove_drops_entry_and_image(tmp_path, img):
     d = tmp_path / "sqmaps"
     cm.add(d, "Sumari Mod", img, TL, BR)

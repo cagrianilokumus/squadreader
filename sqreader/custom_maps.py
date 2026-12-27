@@ -68,6 +68,24 @@ def load(folder):
     return maps
 
 
+def load_for_edit(folder):
+    """load(), but an unreadable registry is an error, not an empty one.
+
+    The server may shrug a broken file off. add/remove write the result back,
+    so for them "empty" would erase every map registered before.
+    """
+    path = Path(folder) / REGISTRY_FILE
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError) as e:
+        raise CustomMapError(f"cannot read {path}, not overwriting it: {e}") from None
+    if not isinstance(data, dict):
+        raise CustomMapError(f"{path} is not a map registry, not overwriting it")
+    return load(folder)
+
+
 def save(folder, maps):
     path = Path(folder) / REGISTRY_FILE
     tmp = path.with_suffix(".tmp")
@@ -109,22 +127,29 @@ def add(folder, name, image, tl, br, replace=False):
 
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    maps = load(folder)
-    for old in list(maps):
-        if norm(old) == norm(name):
-            if not replace:
-                raise CustomMapError(f"{old!r} is already registered (use --replace)")
-            delete_images(folder, maps.pop(old)["texture"])
+    maps = load_for_edit(folder)
+    replaced = [old for old in maps if norm(old) == norm(name)]
+    if replaced and not replace:
+        raise CustomMapError(f"{replaced[0]!r} is already registered (use --replace)")
 
+    # Copy first, delete after: the new image may BE the registered one (to
+    # change only the bounds), and a failed copy must not cost the old one.
     tex = "custom_" + slug
-    shutil.copyfile(image, folder / (tex + ext))
+    tmp = folder / (tex + ".tmp")
+    try:
+        shutil.copyfile(image, tmp)
+        for old in replaced:
+            delete_images(folder, maps.pop(old)["texture"])
+        os.replace(tmp, folder / (tex + ext))
+    finally:
+        tmp.unlink(missing_ok=True)
     maps[name] = {"texture": tex, "topLeft": tl, "bottomRight": br}
     save(folder, maps)
     return maps[name]
 
 
 def remove(folder, name):
-    maps = load(folder)
+    maps = load_for_edit(folder)
     for old in list(maps):
         if norm(old) == norm(name):
             delete_images(folder, maps.pop(old)["texture"])
