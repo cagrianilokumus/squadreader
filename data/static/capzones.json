@@ -47209,6 +47209,4316 @@
    ]
   }
  ],
+ "Oskil River AAS v1": [
+  {
+   "name": "MortarPits",
+   "cluster": "01",
+   "position": {
+    "x": 62978.6953125,
+    "y": 83743.515625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 7000,
+     "extY": 7000,
+     "rot": 0
+    }
+   ]
+  },
+  {
+   "name": "Oskil Forest",
+   "cluster": "02",
+   "position": {
+    "x": 23894.484375,
+    "y": 69135.625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 30.2265625,
+     "dy": 215.0703125,
+     "extX": 7000,
+     "extY": 5841.59619140625,
+     "rot": -8
+    }
+   ]
+  },
+  {
+   "name": "Position Fedor",
+   "cluster": "03",
+   "position": {
+    "x": -14422.36328125,
+    "y": 88092.2421875
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 6000,
+     "extY": 6000,
+     "rot": -30
+    }
+   ]
+  },
+  {
+   "name": "Riverside Fortifications",
+   "cluster": "04",
+   "position": {
+    "x": -47509.1640625,
+    "y": 85857.2109375
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 5500,
+     "extY": 10014.3798828125,
+     "rot": 25
+    }
+   ]
+  },
+  {
+   "name": "Izyum Line South",
+   "cluster": "05",
+   "position": {
+    "x": -105029.375,
+    "y": 96079.046875
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 6000,
+     "extY": 8000,
+     "rot": 7
+    }
+   ]
+  },
+  {
+   "name": "Izyum Line North",
+   "cluster": "06",
+   "position": {
+    "x": -112662.7265625,
+    "y": 47590.6875
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 8000.0
+    }
+   ]
+  },
+  {
+   "name": "Main",
+   "cluster": "Z",
+   "position": {
+    "x": -149455.4375,
+    "y": -39881.75
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 13685.275391
+    }
+   ]
+  },
+  {
+   "name": "Main",
+   "cluster": "00",
+   "position": {
+    "x": 129110.109375,
+    "y": 42977.00390625
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": -407.9765625,
+     "dy": -35.34375,
+     "radius": 10000.0
+    }
+   ]
+  }
+ ],
+ "Oskil River AAS v2": [
+  {
+   "name": "Ridgeline",
+   "cluster": "01",
+   "position": {
+    "x": -54782.8828125,
+    "y": -34549.8984375
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 7000,
+     "extY": 10000,
+     "rot": -73.91665649414062
+    }
+   ]
+  },
+  {
+   "name": "Partisan St",
+   "cluster": "02",
+   "position": {
+    "x": -73613.6875,
+    "y": -16038.021484375
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 5019.59326171875,
+     "extY": 5160.64892578125,
+     "rot": -47.33087921142578
+    }
+   ]
+  },
+  {
+   "name": "Crossroads",
+   "cluster": "03",
+   "position": {
+    "x": -26451.337890625,
+    "y": 9253.3564453125
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 9368.037109375,
+     "extY": 7147.1708984375,
+     "rot": 5.597400188446045
+    }
+   ]
+  },
+  {
+   "name": "Bridgehead",
+   "cluster": "04",
+   "position": {
+    "x": 3110.9453125,
+    "y": 33769.9921875
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": -1320.411865234375,
+     "dy": -684.77734375,
+     "extX": 7028.794921875,
+     "extY": 4125.1552734375,
+     "rot": -31.588354110717773
+    }
+   ]
+  },
+  {
+   "name": "District Farm",
+   "cluster": "05",
+   "position": {
+    "x": 54807.421875,
+    "y": 35186.81640625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 4876.617908477783,
+     "extY": 13938.302993774414,
+     "rot": -74.54048919677734
+    }
+   ]
+  },
+  {
+   "name": "Main",
+   "cluster": "Z",
+   "position": {
+    "x": 69186.984375,
+    "y": 130282.6015625
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 13685.275391
+    }
+   ]
+  },
+  {
+   "name": "Main",
+   "cluster": "00",
+   "position": {
+    "x": -134412.59375,
+    "y": -138498.21875
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": -407.96875,
+     "dy": -35.34375,
+     "radius": 10196.364258
+    }
+   ]
+  }
+ ],
+ "Oskil River Invasion v1": [
+  {
+   "name": "Position Fedor",
+   "cluster": "1",
+   "position": {
+    "x": -14417.181640625,
+    "y": 88214.6171875
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 7000,
+     "extY": 7000,
+     "rot": -30
+    }
+   ]
+  },
+  {
+   "name": "Riverside Fortifications",
+   "cluster": "1",
+   "position": {
+    "x": -49013.6953125,
+    "y": 86088.6640625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 1384.8359375,
+     "dy": -837.4765625,
+     "extX": 10000,
+     "extY": 6222.57080078125,
+     "rot": -64
+    }
+   ]
+  },
+  {
+   "name": "Riverside",
+   "cluster": "A2",
+   "position": {
+    "x": -60222.20703125,
+    "y": 56178.703125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 10000.0
+    }
+   ]
+  },
+  {
+   "name": "River Crossing",
+   "cluster": "A2",
+   "position": {
+    "x": -30689.412109375,
+    "y": 60099.71484375
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 10000.0
+    }
+   ]
+  },
+  {
+   "name": "River Crossing",
+   "cluster": "A2",
+   "position": {
+    "x": -71096.96875,
+    "y": 79196.5859375
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 12000.0
+    }
+   ]
+  },
+  {
+   "name": "Izyum Line North",
+   "cluster": "A3",
+   "position": {
+    "x": -111615.5625,
+    "y": 47353.0234375
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 8000.0
+    }
+   ]
+  },
+  {
+   "name": "Radio Hill",
+   "cluster": "A3",
+   "position": {
+    "x": -52512.7890625,
+    "y": 32132.408203125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 8000.0
+    }
+   ]
+  },
+  {
+   "name": "Warehouse",
+   "cluster": "A3",
+   "position": {
+    "x": -60196.69140625,
+    "y": 17441.95703125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 10000.0
+    }
+   ]
+  },
+  {
+   "name": "Partisan Street",
+   "cluster": "A4",
+   "position": {
+    "x": -78099.5625,
+    "y": -16761.7421875
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 10000.0
+    }
+   ]
+  },
+  {
+   "name": "Fedroenka Street",
+   "cluster": "A4",
+   "position": {
+    "x": -40372.73828125,
+    "y": -4266.5517578125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 7000.0
+    }
+   ]
+  },
+  {
+   "name": "District Farm",
+   "cluster": "A5",
+   "position": {
+    "x": -79414.3046875,
+    "y": -82472.3828125
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 4971.88330078125,
+     "extY": 12707.9775390625,
+     "rot": -30
+    }
+   ]
+  },
+  {
+   "name": "Balka",
+   "cluster": "A5",
+   "position": {
+    "x": -106307.09375,
+    "y": -53473.4609375
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 12000.0
+    }
+   ]
+  },
+  {
+   "name": "Position Fedor",
+   "cluster": "B2",
+   "position": {
+    "x": -14417.1806640625,
+    "y": 88214.59375
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 7000,
+     "extY": 7000,
+     "rot": -30
+    }
+   ]
+  },
+  {
+   "name": "Oskil Forest",
+   "cluster": "B2",
+   "position": {
+    "x": 22847.642578125,
+    "y": 69269.984375
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 9500,
+     "extY": 6005.50341796875,
+     "rot": -11.95703125
+    }
+   ]
+  },
+  {
+   "name": "River Crossing",
+   "cluster": "B2",
+   "position": {
+    "x": -30689.4140625,
+    "y": 60099.7109375
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 10000.0
+    }
+   ]
+  },
+  {
+   "name": "Bridgehead",
+   "cluster": "B2",
+   "position": {
+    "x": 6434.458984375,
+    "y": 38043.15625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 9500,
+     "extY": 7853.4482421875,
+     "rot": -34.95703125
+    }
+   ]
+  },
+  {
+   "name": "Oskil Centre",
+   "cluster": "B3",
+   "position": {
+    "x": -21568.8125,
+    "y": 20367.33203125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 8500.0
+    }
+   ]
+  },
+  {
+   "name": "Fedroenka Street",
+   "cluster": "B4",
+   "position": {
+    "x": -40372.734375,
+    "y": -4266.552734375
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 7000.0
+    }
+   ]
+  },
+  {
+   "name": "Kirova",
+   "cluster": "B4",
+   "position": {
+    "x": -24094.234375,
+    "y": -10013.2900390625
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 8000.0
+    }
+   ]
+  },
+  {
+   "name": "Bakhtyn Creek",
+   "cluster": "B4",
+   "position": {
+    "x": -9685.0048828125,
+    "y": -2812.7099609375
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 8000.0
+    }
+   ]
+  },
+  {
+   "name": "Sadova",
+   "cluster": "B4",
+   "position": {
+    "x": -26986.455078125,
+    "y": -24771.728515625
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 8000.0
+    }
+   ]
+  },
+  {
+   "name": "Battalion HQ",
+   "cluster": "B5",
+   "position": {
+    "x": -20067.751953125,
+    "y": -86214.0390625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 14000,
+     "extY": 3500,
+     "rot": -5
+    }
+   ]
+  },
+  {
+   "name": "Northern Outskirts",
+   "cluster": "B5",
+   "position": {
+    "x": 7948.837890625,
+    "y": -63676.58203125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 12000.0
+    }
+   ]
+  },
+  {
+   "name": "Oskil Forest",
+   "cluster": "C2",
+   "position": {
+    "x": 22847.640625,
+    "y": 69269.984375
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 9500,
+     "extY": 6005.50341796875,
+     "rot": -11.95703125
+    }
+   ]
+  },
+  {
+   "name": "Mortar Pits",
+   "cluster": "C2",
+   "position": {
+    "x": 62704.68359375,
+    "y": 84482.1328125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 8000.0
+    }
+   ]
+  },
+  {
+   "name": "Workshop",
+   "cluster": "C2",
+   "position": {
+    "x": 7679.6015625,
+    "y": 48410.08984375
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 6000.0
+    }
+   ]
+  },
+  {
+   "name": "South Oskil",
+   "cluster": "C2",
+   "position": {
+    "x": 20009.232421875,
+    "y": 40736.2421875
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 7500.0
+    }
+   ]
+  },
+  {
+   "name": "Lisna",
+   "cluster": "C2",
+   "position": {
+    "x": 54936.2421875,
+    "y": 37847.86328125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 10116.53418
+    }
+   ]
+  },
+  {
+   "name": "Bakhtyn Line",
+   "cluster": "C3",
+   "position": {
+    "x": 19703.203125,
+    "y": 9178.9921875
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 11000,
+     "extY": 4600,
+     "rot": -0.9570310711860657
+    }
+   ]
+  },
+  {
+   "name": "Chervono Oskol Dam",
+   "cluster": "C3",
+   "position": {
+    "x": 109161.15625,
+    "y": 12171.0791015625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": -5858.140625,
+     "dy": -15964.319091796875,
+     "extX": 3221.63232421875,
+     "extY": 4477.60400390625,
+     "rot": 77
+    },
+    {
+     "type": "box",
+     "dx": 4642.1953125,
+     "dy": 24519.8740234375,
+     "extX": 6061.98876953125,
+     "extY": 4184.25927734375,
+     "rot": 87
+    },
+    {
+     "type": "box",
+     "dx": 0.8671875,
+     "dy": 2634.5146484375,
+     "extX": 16212.7373046875,
+     "extY": 2962.296142578125,
+     "rot": 77
+    }
+   ]
+  },
+  {
+   "name": "North Bank",
+   "cluster": "C3",
+   "position": {
+    "x": 73030.5546875,
+    "y": 8898.435546875
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 8500.0
+    }
+   ]
+  },
+  {
+   "name": "T-Position",
+   "cluster": "C4",
+   "position": {
+    "x": 69201.9921875,
+    "y": -27333.13671875
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 6933.799316
+    }
+   ]
+  },
+  {
+   "name": "The Bellybutton",
+   "cluster": "C4",
+   "position": {
+    "x": 84137.4375,
+    "y": -45349.0703125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 7433.599121
+    }
+   ]
+  },
+  {
+   "name": "Treeline",
+   "cluster": "C4",
+   "position": {
+    "x": 63830.6328125,
+    "y": -57049
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0,
+     "radius": 10000.0
+    }
+   ]
+  },
+  {
+   "name": "Northern Outskirts",
+   "cluster": "C5",
+   "position": {
+    "x": 7948.837890625,
+    "y": -63676.578125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 12000.0
+    }
+   ]
+  },
+  {
+   "name": "Farmstead",
+   "cluster": "C5",
+   "position": {
+    "x": 23969.62109375,
+    "y": -109398.578125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 6000.0
+    }
+   ]
+  },
+  {
+   "name": "Eastern Balka",
+   "cluster": "C5",
+   "position": {
+    "x": 71453.421875,
+    "y": -103092.375
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 12000.0
+    }
+   ]
+  },
+  {
+   "name": "Main",
+   "cluster": "00",
+   "position": {
+    "x": 55680.1015625,
+    "y": 146870.625
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 8500.0
+    }
+   ]
+  },
+  {
+   "name": "Main",
+   "cluster": "Z",
+   "position": {
+    "x": -9578.06640625,
+    "y": -144423.734375
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 9988.018555
+    }
+   ]
+  }
+ ],
+ "Oskil River Invasion v2": [
+  {
+   "name": "District Farm",
+   "cluster": "1",
+   "position": {
+    "x": -79766.1953125,
+    "y": -82488.421875
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 5400,
+     "extY": 12500,
+     "rot": -29.852027893066406
+    }
+   ]
+  },
+  {
+   "name": "Communication Trenches",
+   "cluster": "1",
+   "position": {
+    "x": -63740.6328125,
+    "y": -98314.90625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 451.12890625,
+     "dy": -3205.421875,
+     "extX": 9000,
+     "extY": 5000,
+     "rot": -147.14955139160156
+    }
+   ]
+  },
+  {
+   "name": "Battalion HQ",
+   "cluster": "A2",
+   "position": {
+    "x": -15934.416015625,
+    "y": -87590.265625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": -3575.0,
+     "dy": 1125.0,
+     "extX": 10000,
+     "extY": 4000,
+     "rot": -6.309364318847656
+    }
+   ]
+  },
+  {
+   "name": "NorthernOutskirts",
+   "cluster": "A2",
+   "position": {
+    "x": 8678.0234375,
+    "y": -63498.3984375
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 10000.0
+    }
+   ]
+  },
+  {
+   "name": "Farmstead",
+   "cluster": "A3",
+   "position": {
+    "x": 25739.427734375,
+    "y": -109921.9609375
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": -5509.775390625,
+     "dy": 2743.5859375,
+     "extX": 1500,
+     "extY": 4000,
+     "rot": 0.11343888193368912
+    },
+    {
+     "type": "box",
+     "dx": -3374.685546875,
+     "dy": -3478.75,
+     "extX": 1500,
+     "extY": 4000,
+     "rot": -9.745782852172852
+    },
+    {
+     "type": "box",
+     "dx": -7286.421875,
+     "dy": 1740.484375,
+     "extX": 3000,
+     "extY": 4000,
+     "rot": 33.97597122192383
+    },
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 8000.0
+    },
+    {
+     "type": "sphere",
+     "dx": 1965.0,
+     "dy": -285.0,
+     "radius": 8000.0
+    }
+   ]
+  },
+  {
+   "name": "Eastern Balka",
+   "cluster": "A3",
+   "position": {
+    "x": 77912.203125,
+    "y": -90882.578125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 10000.0
+    }
+   ]
+  },
+  {
+   "name": "T-Position",
+   "cluster": "A4",
+   "position": {
+    "x": 69270.4375,
+    "y": -27186.7421875
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 10000.0
+    }
+   ]
+  },
+  {
+   "name": "The Bellybutton",
+   "cluster": "A4",
+   "position": {
+    "x": 86765.4375,
+    "y": -44891.7421875
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 10000.0
+    }
+   ]
+  },
+  {
+   "name": "Treeline",
+   "cluster": "A4",
+   "position": {
+    "x": 64442.265625,
+    "y": -56626.55078125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 7000.0
+    }
+   ]
+  },
+  {
+   "name": "Chervono Oskol Dam",
+   "cluster": "A5",
+   "position": {
+    "x": 103633.203125,
+    "y": 1134.767578125
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 4300,
+     "extY": 7000,
+     "rot": -15
+    }
+   ]
+  },
+  {
+   "name": "North Bank",
+   "cluster": "A5",
+   "position": {
+    "x": 75717.8984375,
+    "y": 9006.5400390625
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 10000.0
+    }
+   ]
+  },
+  {
+   "name": "District Farm",
+   "cluster": "B2",
+   "position": {
+    "x": -79237.609375,
+    "y": -82484.0390625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": -560.8203125,
+     "dy": 98.625,
+     "extX": 5400,
+     "extY": 12500,
+     "rot": -30
+    }
+   ]
+  },
+  {
+   "name": "Balka",
+   "cluster": "B2",
+   "position": {
+    "x": -97306.3984375,
+    "y": -49755.875
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 7000,
+     "extY": 5000,
+     "rot": 18.091882705688477
+    }
+   ]
+  },
+  {
+   "name": "Baktyn Road",
+   "cluster": "B2",
+   "position": {
+    "x": -11994.4140625,
+    "y": -40855.2734375
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 10000.0
+    }
+   ]
+  },
+  {
+   "name": "Sadova",
+   "cluster": "B2",
+   "position": {
+    "x": -26804.4140625,
+    "y": -26530.271484375
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 390.740234375,
+     "dy": 1277.45703125,
+     "extX": 4000,
+     "extY": 6400,
+     "rot": 16.360794067382812
+    }
+   ]
+  },
+  {
+   "name": "Ridgeline",
+   "cluster": "B2",
+   "position": {
+    "x": -39096.4140625,
+    "y": -67982.1953125
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 10000,
+     "extY": 5000,
+     "rot": -137.1780548095703
+    }
+   ]
+  },
+  {
+   "name": "Fedroenka St.",
+   "cluster": "B3",
+   "position": {
+    "x": -40516.34375,
+    "y": -1691.53125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 8500.0
+    }
+   ]
+  },
+  {
+   "name": "Baktyn Creek",
+   "cluster": "B3",
+   "position": {
+    "x": -10813.8134765625,
+    "y": -2332.66796875
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 995.0,
+     "dy": 435.0,
+     "radius": 6000.0
+    }
+   ]
+  },
+  {
+   "name": "Kirova",
+   "cluster": "B3",
+   "position": {
+    "x": -23258.8125,
+    "y": -8127.66796875
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 8500.0
+    }
+   ]
+  },
+  {
+   "name": "Oskil Centre",
+   "cluster": "B3",
+   "position": {
+    "x": -18709.736328125,
+    "y": 21151.73828125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 8500.0
+    }
+   ]
+  },
+  {
+   "name": "Crossroads",
+   "cluster": "B3",
+   "position": {
+    "x": -25013.8125,
+    "y": 9107.33203125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 10000.0
+    }
+   ]
+  },
+  {
+   "name": "Bridgehead",
+   "cluster": "B4",
+   "position": {
+    "x": 1767.265625,
+    "y": 32448.462890625
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 7000.0
+    }
+   ]
+  },
+  {
+   "name": "South Oskil",
+   "cluster": "B4",
+   "position": {
+    "x": 20695.765625,
+    "y": 41051.7265625
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 8000.0
+    }
+   ]
+  },
+  {
+   "name": "Baktyn Line",
+   "cluster": "B4",
+   "position": {
+    "x": 18949.99609375,
+    "y": 6837.3046875
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 1190.0,
+     "dy": 2680.0,
+     "radius": 10000.0
+    }
+   ]
+  },
+  {
+   "name": "Workshop",
+   "cluster": "B4",
+   "position": {
+    "x": 7758.54638671875,
+    "y": 49538.2890625
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 8000.0
+    }
+   ]
+  },
+  {
+   "name": "River Island",
+   "cluster": "B5",
+   "position": {
+    "x": 64138.32421875,
+    "y": 21471.697265625
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": -1974.46875,
+     "dy": -4439.80859375,
+     "radius": 3000.0
+    },
+    {
+     "type": "sphere",
+     "dx": -5409.07421875,
+     "dy": -671.12109375,
+     "radius": 3000.0
+    },
+    {
+     "type": "sphere",
+     "dx": 11760.38671875,
+     "dy": -451.703125,
+     "radius": 3000.0
+    },
+    {
+     "type": "sphere",
+     "dx": 3504.99609375,
+     "dy": 4436.40234375,
+     "radius": 3000.0
+    },
+    {
+     "type": "sphere",
+     "dx": 8247.79296875,
+     "dy": 417.74609375,
+     "radius": 3000.0
+    },
+    {
+     "type": "sphere",
+     "dx": -2940.0234375,
+     "dy": 759.12890625,
+     "radius": 3000.0
+    },
+    {
+     "type": "sphere",
+     "dx": 341.87109375,
+     "dy": 1039.158203125,
+     "radius": 4000.0
+    },
+    {
+     "type": "sphere",
+     "dx": 4582.16015625,
+     "dy": 1832.611328125,
+     "radius": 4000.0
+    }
+   ]
+  },
+  {
+   "name": "Lisna",
+   "cluster": "B5",
+   "position": {
+    "x": 54843.8359375,
+    "y": 36723.43359375
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 12000.0
+    }
+   ]
+  },
+  {
+   "name": "Balka",
+   "cluster": "C2",
+   "position": {
+    "x": -97210.109375,
+    "y": -49765.8671875
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 7000,
+     "extY": 5000,
+     "rot": 18.04296875
+    }
+   ]
+  },
+  {
+   "name": "District Farm",
+   "cluster": "C2",
+   "position": {
+    "x": -79345.3125,
+    "y": -84767.859375
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": -448.53125,
+     "dy": 2366.953125,
+     "extX": 5400,
+     "extY": 12500,
+     "rot": -29.47134780883789
+    }
+   ]
+  },
+  {
+   "name": "West Outskirts",
+   "cluster": "C2",
+   "position": {
+    "x": -113280.40625,
+    "y": -5964.89404296875
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 4325.765625,
+     "dy": 3257.401611328125,
+     "extX": 10000,
+     "extY": 5000,
+     "rot": 6.910253524780273
+    }
+   ]
+  },
+  {
+   "name": "Govt. Office",
+   "cluster": "C2",
+   "position": {
+    "x": -56640.7734375,
+    "y": -4593.74365234375
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": -1838.90234375,
+     "dy": -337.40576171875,
+     "extX": 4084.171630859375,
+     "extY": 2838.192626953125,
+     "rot": 18.700578689575195
+    }
+   ]
+  },
+  {
+   "name": "Partisan St.",
+   "cluster": "C2",
+   "position": {
+    "x": -79768.765625,
+    "y": -15857.119140625
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 724.2734375,
+     "dy": -123.1064453125,
+     "radius": 12000.0
+    }
+   ]
+  },
+  {
+   "name": "Farm",
+   "cluster": "C2",
+   "position": {
+    "x": -58860.40234375,
+    "y": 14855.1064453125
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": -8878.13671875,
+     "dy": -3663.7119140625,
+     "extX": 1100,
+     "extY": 1209.9964599609375,
+     "rot": 20.69402503967285
+    },
+    {
+     "type": "box",
+     "dx": -5782.1953125,
+     "dy": 8525.5771484375,
+     "extX": 1600,
+     "extY": 1100,
+     "rot": 30.27235221862793
+    },
+    {
+     "type": "box",
+     "dx": -8158.12109375,
+     "dy": 5875.7255859375,
+     "extX": 2500,
+     "extY": 1100,
+     "rot": 23.524486541748047
+    },
+    {
+     "type": "box",
+     "dx": -3903.66015625,
+     "dy": 8403.9794921875,
+     "extX": 2500,
+     "extY": 1100,
+     "rot": 23.524486541748047
+    },
+    {
+     "type": "box",
+     "dx": -232.61328125,
+     "dy": 10272.6630859375,
+     "extX": 2400,
+     "extY": 2000,
+     "rot": -4.385006904602051
+    },
+    {
+     "type": "box",
+     "dx": -5786.19140625,
+     "dy": -3543.3203125,
+     "extX": 2500,
+     "extY": 2500,
+     "rot": 20.69402503967285
+    },
+    {
+     "type": "box",
+     "dx": 6447.3203125,
+     "dy": 1906.3310546875,
+     "extX": 2500,
+     "extY": 3200,
+     "rot": 20.69402503967285
+    },
+    {
+     "type": "box",
+     "dx": 3459.64453125,
+     "dy": 4469.2138671875,
+     "extX": 2500,
+     "extY": 3200,
+     "rot": 6.060375213623047
+    },
+    {
+     "type": "box",
+     "dx": 1149.2734375,
+     "dy": 6800.2724609375,
+     "extX": 2500,
+     "extY": 3200,
+     "rot": 47.98952865600586
+    },
+    {
+     "type": "box",
+     "dx": -7403.41796875,
+     "dy": 2579.5439453125,
+     "extX": 2500,
+     "extY": 4000,
+     "rot": 13.158472061157227
+    },
+    {
+     "type": "box",
+     "dx": -846.33984375,
+     "dy": 2240.4775390625,
+     "extX": 5000,
+     "extY": 7000,
+     "rot": 20.69402503967285
+    }
+   ]
+  },
+  {
+   "name": "Riverside",
+   "cluster": "C3",
+   "position": {
+    "x": -58298.65234375,
+    "y": 56036.44921875
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 65.65625,
+     "dy": 134.8671875,
+     "extX": 14001,
+     "extY": 5000,
+     "rot": -25.95703125
+    }
+   ]
+  },
+  {
+   "name": "Radio Hill",
+   "cluster": "C3",
+   "position": {
+    "x": -53250.0625,
+    "y": 32294.03515625
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 2142.140625,
+     "dy": -212.318359375,
+     "radius": 7000.0
+    }
+   ]
+  },
+  {
+   "name": "Oskil Centre",
+   "cluster": "C3",
+   "position": {
+    "x": -18859.44921875,
+    "y": 21468.435546875
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 160.0,
+     "dy": 0.0,
+     "radius": 8500.0
+    }
+   ]
+  },
+  {
+   "name": " Position Fedor",
+   "cluster": "C4",
+   "position": {
+    "x": -14008.0068359375,
+    "y": 87311.859375
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": -160.0,
+     "dy": 1060.0,
+     "radius": 9000.0
+    }
+   ]
+  },
+  {
+   "name": "Oskil Forest",
+   "cluster": "C4",
+   "position": {
+    "x": 20335.6328125,
+    "y": 72186
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0,
+     "radius": 12000.0
+    }
+   ]
+  },
+  {
+   "name": "Mortar Pits",
+   "cluster": "C5",
+   "position": {
+    "x": 64178.84375,
+    "y": 84488.4375
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 8000.0
+    }
+   ]
+  },
+  {
+   "name": "Lisna",
+   "cluster": "C5",
+   "position": {
+    "x": 59764.625,
+    "y": 38216.43359375
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": -4885.0,
+     "dy": -1490.0,
+     "radius": 12000.0
+    }
+   ]
+  },
+  {
+   "name": "Main",
+   "cluster": "00",
+   "position": {
+    "x": -133220.515625,
+    "y": -137093.96875
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 9000.0
+    }
+   ]
+  },
+  {
+   "name": "Main",
+   "cluster": "Z",
+   "position": {
+    "x": 128234.546875,
+    "y": 44322.625
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 11000.0
+    }
+   ]
+  }
+ ],
+ "Oskil River RAAS v1": [
+  {
+   "name": "Izyum Line South",
+   "cluster": "A1",
+   "position": {
+    "x": -109705.5390625,
+    "y": 97115.390625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 10000,
+     "extY": 10000,
+     "rot": 7.7222137451171875
+    }
+   ]
+  },
+  {
+   "name": "West Outskirts",
+   "cluster": "A2",
+   "position": {
+    "x": -111859.3046875,
+    "y": -5172.8583984375
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 6000,
+     "extY": 3000,
+     "rot": 9.40760612487793
+    }
+   ]
+  },
+  {
+   "name": "Partisan St.",
+   "cluster": "A2",
+   "position": {
+    "x": -76983.796875,
+    "y": -15516.96484375
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 131.6796875,
+     "dy": 774.134765625,
+     "radius": 6000.0,
+     "length": 11000.0,
+     "rot": -132.5238971710205
+    }
+   ]
+  },
+  {
+   "name": "Govt. office",
+   "cluster": "A2",
+   "position": {
+    "x": -56293.43359375,
+    "y": -4539.8349609375
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": -2137.10546875,
+     "dy": -582.24560546875,
+     "extX": 4600,
+     "extY": 3000,
+     "rot": 15.240124702453613
+    }
+   ]
+  },
+  {
+   "name": "Warehouse",
+   "cluster": "A2",
+   "position": {
+    "x": -58929.078125,
+    "y": 14535.8994140625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": -495.4921875,
+     "dy": 2870.5126953125,
+     "extX": 9300,
+     "extY": 6600,
+     "rot": 19.655601501464844
+    }
+   ]
+  },
+  {
+   "name": "Fedroenka St.",
+   "cluster": "A2",
+   "position": {
+    "x": -39162.48046875,
+    "y": -1690.906494140625
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": -1452.61328125,
+     "dy": -968.87158203125,
+     "radius": 4000.0,
+     "length": 8400.0,
+     "rot": -69.97695112228394
+    }
+   ]
+  },
+  {
+   "name": "Ridgeline",
+   "cluster": "A3",
+   "position": {
+    "x": -54491.41015625,
+    "y": -33436.5078125
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": -822.5,
+     "dy": -251.1875,
+     "radius": 5000.0,
+     "length": 9800.0,
+     "rot": -73.01749515533447
+    }
+   ]
+  },
+  {
+   "name": "District Farm",
+   "cluster": "A3",
+   "position": {
+    "x": -79381.453125,
+    "y": -82634.203125
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 4882.50439453125,
+     "extY": 12805.3173828125,
+     "rot": -30
+    }
+   ]
+  },
+  {
+   "name": "Battalion HQ",
+   "cluster": "A4",
+   "position": {
+    "x": -17486.0234375,
+    "y": -88721.625
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": -1225.0,
+     "dy": 1795.0,
+     "radius": 2800.0,
+     "length": 9000.0,
+     "rot": -90
+    }
+   ]
+  },
+  {
+   "name": "Northern Outskirts",
+   "cluster": "A4",
+   "position": {
+    "x": 9523.78515625,
+    "y": -62860.50390625
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 9000.0
+    }
+   ]
+  },
+  {
+   "name": "Abandoned Farmstead",
+   "cluster": "A5",
+   "position": {
+    "x": 102620.28125,
+    "y": -55568.09765625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 257.1015625,
+     "dy": 187.55078125,
+     "extX": 5035.97412109375,
+     "extY": 11567.29296875,
+     "rot": -18
+    }
+   ]
+  },
+  {
+   "name": "Eastern Balka",
+   "cluster": "A5",
+   "position": {
+    "x": 76379.3125,
+    "y": -88315.6796875
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 6317.59375,
+     "length": 11362.93457,
+     "rot": -15.277786254882827
+    }
+   ]
+  },
+  {
+   "name": "Izyim Line South",
+   "cluster": "B1",
+   "position": {
+    "x": -109705.5390625,
+    "y": 97115.390625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 10000,
+     "extY": 10000,
+     "rot": 7.722214221954346
+    }
+   ]
+  },
+  {
+   "name": "Radio Hill",
+   "cluster": "B2",
+   "position": {
+    "x": -53605.6875,
+    "y": 32514.744140625
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": -151.63671875,
+     "dy": 738.330078125,
+     "radius": 6000.0
+    }
+   ]
+  },
+  {
+   "name": "Riverside",
+   "cluster": "B2",
+   "position": {
+    "x": -57731.9375,
+    "y": 54803.78125
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": -460.2421875,
+     "dy": 262.82421875,
+     "radius": 4700.0,
+     "length": 13700.0,
+     "rot": -119.72896385192871
+    }
+   ]
+  },
+  {
+   "name": "Warehouse",
+   "cluster": "B2",
+   "position": {
+    "x": -58929.08203125,
+    "y": 14535.90234375
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": -495.4921875,
+     "dy": 2870.513671875,
+     "extX": 9300,
+     "extY": 6600,
+     "rot": 19.655601263046265
+    }
+   ]
+  },
+  {
+   "name": "Oxbow",
+   "cluster": "B2",
+   "position": {
+    "x": -19604.13671875,
+    "y": 69542.9609375
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": -1771.318359375,
+     "dy": 981.3515625,
+     "radius": 6000.0
+    }
+   ]
+  },
+  {
+   "name": "Oskil Centre",
+   "cluster": "B3",
+   "position": {
+    "x": -20554.80078125,
+    "y": 19165.853515625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 8500,
+     "extY": 4000,
+     "rot": 0
+    }
+   ]
+  },
+  {
+   "name": "Bridgehead",
+   "cluster": "B3",
+   "position": {
+    "x": 5433.12109375,
+    "y": 37997.5078125
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 5671.575684,
+     "length": 8640.298828,
+     "rot": 142.5570526123047
+    }
+   ]
+  },
+  {
+   "name": "Crossroads",
+   "cluster": "B3",
+   "position": {
+    "x": -26365.103515625,
+    "y": 9398.71875
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 7500.0
+    }
+   ]
+  },
+  {
+   "name": "Bakhtyn Road",
+   "cluster": "B4",
+   "position": {
+    "x": -10779.9140625,
+    "y": -40456.890625
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": -623.6259765625,
+     "dy": -1479.8359375,
+     "radius": 5200.0,
+     "length": 12000.0,
+     "rot": -125.80582427978516
+    }
+   ]
+  },
+  {
+   "name": "Bakhtyn Line",
+   "cluster": "B4",
+   "position": {
+    "x": 18337.908203125,
+    "y": 8835.58203125
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 1435.0,
+     "dy": 0.0,
+     "radius": 5700.0,
+     "length": 12600.0,
+     "rot": -90
+    }
+   ]
+  },
+  {
+   "name": "Abandoned Farmstead",
+   "cluster": "B5",
+   "position": {
+    "x": 102620.28125,
+    "y": -55568.09765625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 257.1015625,
+     "dy": 187.55078125,
+     "extX": 5035.97412109375,
+     "extY": 11567.29296875,
+     "rot": -18
+    }
+   ]
+  },
+  {
+   "name": "Eastern Balka",
+   "cluster": "B5",
+   "position": {
+    "x": 76379.3125,
+    "y": -88315.6796875
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 6317.59375,
+     "length": 11362.93457,
+     "rot": -15.277786254882812
+    }
+   ]
+  },
+  {
+   "name": "Izyim Line South",
+   "cluster": "C1",
+   "position": {
+    "x": -109705.5390625,
+    "y": 97115.390625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 10000,
+     "extY": 10000,
+     "rot": 7.722214221954346
+    }
+   ]
+  },
+  {
+   "name": "Workshop",
+   "cluster": "C2",
+   "position": {
+    "x": 8148.3046875,
+    "y": 49189.25
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 4217.4853515625,
+     "extY": 5083.3974609375,
+     "rot": 53.72221374511719
+    }
+   ]
+  },
+  {
+   "name": "South Oskil",
+   "cluster": "C2",
+   "position": {
+    "x": 19032.25,
+    "y": 40746.36328125
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 4519.90673828125,
+     "extY": 6017.88232421875,
+     "rot": 70.72221374511719
+    }
+   ]
+  },
+  {
+   "name": "Oskil Forest",
+   "cluster": "C2",
+   "position": {
+    "x": 21306.845703125,
+    "y": 69321.546875
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 9000.0
+    }
+   ]
+  },
+  {
+   "name": "Bakhtyn Creek",
+   "cluster": "C3",
+   "position": {
+    "x": -8866.787109375,
+    "y": 587.6181640625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 5054.1201171875,
+     "extY": 8000,
+     "rot": -24
+    }
+   ]
+  },
+  {
+   "name": "Kirova",
+   "cluster": "C3",
+   "position": {
+    "x": -23807.39453125,
+    "y": -6295.4599609375
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 4213.5166015625,
+     "extY": 9859.1357421875,
+     "rot": 0
+    }
+   ]
+  },
+  {
+   "name": "Oskil Centre",
+   "cluster": "C3",
+   "position": {
+    "x": -20554.802734375,
+    "y": 19165.8515625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 8500,
+     "extY": 4000,
+     "rot": 0
+    }
+   ]
+  },
+  {
+   "name": "Crossroads",
+   "cluster": "C3",
+   "position": {
+    "x": -26365.103515625,
+    "y": 9398.71875
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 7500.0
+    }
+   ]
+  },
+  {
+   "name": "Fedroenka St.",
+   "cluster": "C3",
+   "position": {
+    "x": -39162.484375,
+    "y": -1690.9052734375
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": -1452.61328125,
+     "dy": -968.87158203125,
+     "radius": 4000.0,
+     "length": 8400.0,
+     "rot": -69.97695064544678
+    }
+   ]
+  },
+  {
+   "name": "Battalion HQ",
+   "cluster": "C4",
+   "position": {
+    "x": -17486.021484375,
+    "y": -88721.625
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": -1225.0,
+     "dy": 1795.0,
+     "radius": 2800.0,
+     "length": 9000.0,
+     "rot": -90
+    }
+   ]
+  },
+  {
+   "name": "Northern Outskirts",
+   "cluster": "C4",
+   "position": {
+    "x": 9523.78515625,
+    "y": -62860.50390625
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 9000.0
+    }
+   ]
+  },
+  {
+   "name": "Bakhtyn Road",
+   "cluster": "C4",
+   "position": {
+    "x": -10779.9150390625,
+    "y": -40456.890625
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": -623.6259765625,
+     "dy": -1479.8359375,
+     "radius": 5200.0,
+     "length": 12000.0,
+     "rot": -125.80582046508789
+    }
+   ]
+  },
+  {
+   "name": "Forestbelt",
+   "cluster": "C4",
+   "position": {
+    "x": -42179.1015625,
+    "y": -70677.890625
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 5000.0,
+     "length": 9800.0,
+     "rot": -49.628604888916016
+    }
+   ]
+  },
+  {
+   "name": "Abandoned Farmstead",
+   "cluster": "C5",
+   "position": {
+    "x": 102620.28125,
+    "y": -55568.09765625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 257.1015625,
+     "dy": 187.55078125,
+     "extX": 5035.97412109375,
+     "extY": 11567.29296875,
+     "rot": -18
+    }
+   ]
+  },
+  {
+   "name": "Eastern Balka",
+   "cluster": "C5",
+   "position": {
+    "x": 76379.3125,
+    "y": -88315.6796875
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 6317.59375,
+     "length": 11362.93457,
+     "rot": -15.277786254882812
+    }
+   ]
+  },
+  {
+   "name": "Izyim Line South",
+   "cluster": "D1",
+   "position": {
+    "x": -109705.5390625,
+    "y": 97115.390625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 10000,
+     "extY": 10000,
+     "rot": 7.722214221954346
+    }
+   ]
+  },
+  {
+   "name": " Position Fedor",
+   "cluster": "D2",
+   "position": {
+    "x": -14008.2373046875,
+    "y": 87944.5625
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 7000.0
+    }
+   ]
+  },
+  {
+   "name": "Lumberyard",
+   "cluster": "D2",
+   "position": {
+    "x": 16604.345703125,
+    "y": 106467.0546875
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": -873.1328125,
+     "dy": 60.734375,
+     "extX": 3500,
+     "extY": 3500,
+     "rot": -175.8614807128906
+    }
+   ]
+  },
+  {
+   "name": "South Oskil",
+   "cluster": "D3",
+   "position": {
+    "x": 19032.25,
+    "y": 40746.37109375
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 4519.90673828125,
+     "extY": 6017.88232421875,
+     "rot": 70.72221374511719
+    }
+   ]
+  },
+  {
+   "name": "Bridgehead",
+   "cluster": "D3",
+   "position": {
+    "x": 5433.12109375,
+    "y": 37997.5078125
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 5671.575684,
+     "length": 8640.298828,
+     "rot": 142.5570526123047
+    }
+   ]
+  },
+  {
+   "name": "Lisna",
+   "cluster": "D3",
+   "position": {
+    "x": 57956.125,
+    "y": 35296.56640625
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": -2155.0,
+     "dy": 3460.0,
+     "radius": 10000.0
+    }
+   ]
+  },
+  {
+   "name": "Mortar Pits",
+   "cluster": "D3",
+   "position": {
+    "x": 64306.125,
+    "y": 85571.5625
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": -720.0,
+     "dy": -895.0,
+     "radius": 7000.0
+    }
+   ]
+  },
+  {
+   "name": "Chervono Oskol Dam",
+   "cluster": "D4",
+   "position": {
+    "x": 108682.078125,
+    "y": 11108
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": -1929.5546875,
+     "dy": -1017.25,
+     "extX": 4786.6689453125,
+     "extY": 17038.89453125,
+     "rot": -14.36166763305664
+    }
+   ]
+  },
+  {
+   "name": "North Bank",
+   "cluster": "D4",
+   "position": {
+    "x": 75941.578125,
+    "y": 10130.7412109375
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 6312.29248,
+     "length": 11008.416016,
+     "rot": -105
+    }
+   ]
+  },
+  {
+   "name": "Bakhtyn Line",
+   "cluster": "D4",
+   "position": {
+    "x": 18337.91015625,
+    "y": 8835.58203125
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 1435.0,
+     "dy": 0.0,
+     "radius": 5700.0,
+     "length": 12600.0,
+     "rot": -90
+    }
+   ]
+  },
+  {
+   "name": "Abandoned Farmstead",
+   "cluster": "D5",
+   "position": {
+    "x": 102620.28125,
+    "y": -55568.09765625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 257.1015625,
+     "dy": 187.55078125,
+     "extX": 5035.97412109375,
+     "extY": 11567.29296875,
+     "rot": -18
+    }
+   ]
+  },
+  {
+   "name": "Eastern Balka",
+   "cluster": "D5",
+   "position": {
+    "x": 76379.3125,
+    "y": -88315.6796875
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 6317.59375,
+     "length": 11362.93457,
+     "rot": -15.277786254882812
+    }
+   ]
+  },
+  {
+   "name": "Izyim Line South",
+   "cluster": "E1",
+   "position": {
+    "x": -109705.5390625,
+    "y": 97115.390625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 10000,
+     "extY": 10000,
+     "rot": 7.722214221954346
+    }
+   ]
+  },
+  {
+   "name": "Riverside Fortifications",
+   "cluster": "E2",
+   "position": {
+    "x": -48891.9375,
+    "y": 88713.78125
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": -615.73828125,
+     "dy": -892.0703125,
+     "radius": 5900.0,
+     "length": 12900.0,
+     "rot": -147.98691177368164
+    }
+   ]
+  },
+  {
+   "name": "Riverside",
+   "cluster": "E2",
+   "position": {
+    "x": -57731.9375,
+    "y": 54803.78125
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": -460.2421875,
+     "dy": 262.82421875,
+     "radius": 4700.0,
+     "length": 13700.0,
+     "rot": -119.72896385192871
+    }
+   ]
+  },
+  {
+   "name": " Position Fedor",
+   "cluster": "E2",
+   "position": {
+    "x": -14008.2421875,
+    "y": 87944.5703125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 7000.0
+    }
+   ]
+  },
+  {
+   "name": "Workshop",
+   "cluster": "E3",
+   "position": {
+    "x": 8148.3046875,
+    "y": 49189.25
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 4217.4853515625,
+     "extY": 5083.3974609375,
+     "rot": 53.72221374511719
+    }
+   ]
+  },
+  {
+   "name": "South Oskil",
+   "cluster": "E3",
+   "position": {
+    "x": 19032.25,
+    "y": 40746.3671875
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 4519.90673828125,
+     "extY": 6017.88232421875,
+     "rot": 70.72221374511719
+    }
+   ]
+  },
+  {
+   "name": "Bridgehead",
+   "cluster": "E3",
+   "position": {
+    "x": 5433.12109375,
+    "y": 37997.5078125
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 5671.575684,
+     "length": 8640.298828,
+     "rot": 142.5570526123047
+    }
+   ]
+  },
+  {
+   "name": "Oskil Forest",
+   "cluster": "E3",
+   "position": {
+    "x": 21306.84375,
+    "y": 69321.546875
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 9000.0
+    }
+   ]
+  },
+  {
+   "name": "T-Position",
+   "cluster": "E4",
+   "position": {
+    "x": 69609.7109375,
+    "y": -27444.06640625
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 5345.882813,
+     "length": 7000.0,
+     "rot": -102
+    }
+   ]
+  },
+  {
+   "name": "Chervono Oskol Dam",
+   "cluster": "E4",
+   "position": {
+    "x": 108682.078125,
+    "y": 11108
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": -1929.5546875,
+     "dy": -1017.25,
+     "extX": 4786.6689453125,
+     "extY": 17038.89453125,
+     "rot": -14.36166763305664
+    }
+   ]
+  },
+  {
+   "name": "North Bank",
+   "cluster": "E4",
+   "position": {
+    "x": 75941.578125,
+    "y": 10130.7421875
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 6312.29248,
+     "length": 11008.416016,
+     "rot": -105
+    }
+   ]
+  },
+  {
+   "name": "Abandoned Farmstead",
+   "cluster": "E5",
+   "position": {
+    "x": 102620.28125,
+    "y": -55568.09765625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 257.1015625,
+     "dy": 187.55078125,
+     "extX": 5035.97412109375,
+     "extY": 11567.29296875,
+     "rot": -18
+    }
+   ]
+  },
+  {
+   "name": "Eastern Balka",
+   "cluster": "E5",
+   "position": {
+    "x": 76379.3125,
+    "y": -88315.6796875
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 6317.59375,
+     "length": 11362.93457,
+     "rot": -15.277786254882812
+    }
+   ]
+  },
+  {
+   "name": "Main",
+   "cluster": "00",
+   "position": {
+    "x": -125434.828125,
+    "y": 133568.953125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 12000.0
+    }
+   ]
+  },
+  {
+   "name": "Main",
+   "cluster": "Z",
+   "position": {
+    "x": 137750.625,
+    "y": -117089.5
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 10557.192383
+    }
+   ]
+  }
+ ],
+ "Oskil River RAAS v2": [
+  {
+   "name": "West Outskirts",
+   "cluster": "A1",
+   "position": {
+    "x": -111942.0703125,
+    "y": -5186.5703125
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 6000,
+     "extY": 3000,
+     "rot": 9.40760612487793
+    }
+   ]
+  },
+  {
+   "name": "Balka",
+   "cluster": "A2",
+   "position": {
+    "x": -98481.84375,
+    "y": -48501.671875
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": -2564.5546875,
+     "dy": -1697.80859375,
+     "radius": 3600.0,
+     "length": 12700.0,
+     "rot": -73.02969932556152
+    }
+   ]
+  },
+  {
+   "name": "Ridgeline",
+   "cluster": "A2",
+   "position": {
+    "x": -54491.41015625,
+    "y": -33436.50390625
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": -822.5,
+     "dy": -251.1875,
+     "radius": 5000.0,
+     "length": 9800.0,
+     "rot": -73.01749515533447
+    }
+   ]
+  },
+  {
+   "name": "Battalion HQ",
+   "cluster": "A3",
+   "position": {
+    "x": -17486.021484375,
+    "y": -88708.4375
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": -1225.0,
+     "dy": 1795.0,
+     "radius": 2800.0,
+     "length": 7570.0,
+     "rot": -90
+    }
+   ]
+  },
+  {
+   "name": "Northern Outskirts",
+   "cluster": "A3",
+   "position": {
+    "x": 10842.03125,
+    "y": -63156.828125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": -475.0,
+     "dy": 1415.0,
+     "radius": 9000.0
+    }
+   ]
+  },
+  {
+   "name": "Baktyn Road",
+   "cluster": "A3",
+   "position": {
+    "x": -10497.96875,
+    "y": -41124.828125
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": -917.673828125,
+     "dy": -1317.83984375,
+     "radius": 5200.0,
+     "length": 12000.0,
+     "rot": -137.80582427978516
+    }
+   ]
+  },
+  {
+   "name": "T-Position",
+   "cluster": "A4",
+   "position": {
+    "x": 86793.734375,
+    "y": -44385.0078125
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 2786.140625,
+     "dy": 1175.203125,
+     "radius": 4500.0,
+     "length": 7000.0,
+     "rot": -104.34180927276616
+    }
+   ]
+  },
+  {
+   "name": "Abandoned Farmstead",
+   "cluster": "A4",
+   "position": {
+    "x": 97829.5625,
+    "y": -61117.3203125
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 318.8046875,
+     "dy": 612.0546875,
+     "extX": 2250,
+     "extY": 3405.8310546875,
+     "rot": -20.704742431640625
+    }
+   ]
+  },
+  {
+   "name": "Treeline",
+   "cluster": "A4",
+   "position": {
+    "x": 62488.15625,
+    "y": -57166.703125
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 1608.9296875,
+     "dy": -1261.8828125,
+     "radius": 4200.0,
+     "length": 7800.0,
+     "rot": -5.893739223480225
+    }
+   ]
+  },
+  {
+   "name": "Chervono Oskol Dam",
+   "cluster": "A5",
+   "position": {
+    "x": 108682.078125,
+    "y": 11108
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 980.8203125,
+     "dy": -458.6572265625,
+     "extX": 3300,
+     "extY": 4450,
+     "rot": -14.36166763305664
+    }
+   ]
+  },
+  {
+   "name": "Izyim Line North",
+   "cluster": "B1",
+   "position": {
+    "x": -100638.46875,
+    "y": 49069.96875
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 10000.0
+    }
+   ]
+  },
+  {
+   "name": "Izyim Line South",
+   "cluster": "B1",
+   "position": {
+    "x": -109705.5390625,
+    "y": 97115.390625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 10000,
+     "extY": 10000,
+     "rot": 14.035648345947266
+    }
+   ]
+  },
+  {
+   "name": "Radio Hill",
+   "cluster": "B2",
+   "position": {
+    "x": -53605.68359375,
+    "y": 32514.7421875
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": -151.63671875,
+     "dy": 738.328125,
+     "radius": 6000.0
+    }
+   ]
+  },
+  {
+   "name": "Riverside",
+   "cluster": "B2",
+   "position": {
+    "x": -57731.9375,
+    "y": 54803.78125
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": -460.2421875,
+     "dy": 262.82421875,
+     "radius": 4700.0,
+     "length": 13700.0,
+     "rot": -119.72896385192871
+    }
+   ]
+  },
+  {
+   "name": "Riverside\r\nFortifications",
+   "cluster": "B2",
+   "position": {
+    "x": -48891.9375,
+    "y": 88713.78125
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": -615.73828125,
+     "dy": -892.0703125,
+     "radius": 5900.0,
+     "length": 12900.0,
+     "rot": -147.98691177368164
+    }
+   ]
+  },
+  {
+   "name": "Workshop",
+   "cluster": "B3",
+   "position": {
+    "x": 7003.751953125,
+    "y": 50164.9140625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": -943.3291015625,
+     "dy": -767.0078125,
+     "extX": 3600,
+     "extY": 3000,
+     "rot": 54.26215648651123
+    }
+   ]
+  },
+  {
+   "name": " Position Fedor",
+   "cluster": "B3",
+   "position": {
+    "x": -17457.810546875,
+    "y": 84221.1640625
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 4639.693359375,
+     "dy": 3752.8359375,
+     "radius": 7000.0
+    }
+   ]
+  },
+  {
+   "name": "Lumberyard",
+   "cluster": "B4",
+   "position": {
+    "x": 16604.34375,
+    "y": 106467.0625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": -873.1328125,
+     "dy": 60.734375,
+     "extX": 3500,
+     "extY": 3500,
+     "rot": -175.8614807128906
+    }
+   ]
+  },
+  {
+   "name": "Forestry Road",
+   "cluster": "B4",
+   "position": {
+    "x": 67877.625,
+    "y": 128850.7109375
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 7300.0,
+     "length": 10000.0,
+     "rot": -175.86148071289062
+    }
+   ]
+  },
+  {
+   "name": "Lisna",
+   "cluster": "B5",
+   "position": {
+    "x": 56740.3828125,
+    "y": 38446.8125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": -929.42578125,
+     "dy": 217.015625,
+     "radius": 10000.0
+    }
+   ]
+  },
+  {
+   "name": "Mortar Pits",
+   "cluster": "B5",
+   "position": {
+    "x": 63586.2890625,
+    "y": 84731.6953125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 7000.0
+    }
+   ]
+  },
+  {
+   "name": "Izyim Line North",
+   "cluster": "C1",
+   "position": {
+    "x": -100568.46875,
+    "y": 49160.96875
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 10000.0
+    }
+   ]
+  },
+  {
+   "name": "Riverside",
+   "cluster": "C1",
+   "position": {
+    "x": -58508.375,
+    "y": 56535.890625
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 217.59765625,
+     "dy": -1458.203125,
+     "radius": 4700.0,
+     "length": 13700.0,
+     "rot": -119.62636756896973
+    }
+   ]
+  },
+  {
+   "name": "West Outskirts",
+   "cluster": "C1",
+   "position": {
+    "x": -111884.46875,
+    "y": -5389.03125
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 6000,
+     "extY": 3000,
+     "rot": 9.40760612487793
+    }
+   ]
+  },
+  {
+   "name": "Partisan St.",
+   "cluster": "C2",
+   "position": {
+    "x": -77000.5625,
+    "y": -15602.279296875
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 131.6796875,
+     "dy": 774.134765625,
+     "radius": 6000.0,
+     "length": 11000.0,
+     "rot": -132.5238971710205
+    }
+   ]
+  },
+  {
+   "name": "Govt. office",
+   "cluster": "C2",
+   "position": {
+    "x": -56198.26171875,
+    "y": -4513.904296875
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": -2137.10546875,
+     "dy": -582.24560546875,
+     "extX": 4600,
+     "extY": 3000,
+     "rot": 15.240124702453613
+    }
+   ]
+  },
+  {
+   "name": "Warehouse",
+   "cluster": "C2",
+   "position": {
+    "x": -58906.91015625,
+    "y": 14482.1279296875
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": -495.4921875,
+     "dy": 2870.5126953125,
+     "extX": 9300,
+     "extY": 6600,
+     "rot": 19.655601501464844
+    }
+   ]
+  },
+  {
+   "name": "Baktyn Creek",
+   "cluster": "C3",
+   "position": {
+    "x": -10377.0859375,
+    "y": -2655.1875
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 6000,
+     "extY": 8000,
+     "rot": 0
+    }
+   ]
+  },
+  {
+   "name": "Oskil Centre",
+   "cluster": "C3",
+   "position": {
+    "x": -18448.5625,
+    "y": 19872.4375
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": -2185.0,
+     "dy": -445.0,
+     "extX": 8500,
+     "extY": 4000,
+     "rot": 0
+    }
+   ]
+  },
+  {
+   "name": "Bridgehead",
+   "cluster": "C3",
+   "position": {
+    "x": 1744.62109375,
+    "y": 29702.0703125
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 512.739013671875,
+     "dy": 4106.4765625,
+     "radius": 3000.0,
+     "length": 7000.0,
+     "rot": 61.557044982910156
+    }
+   ]
+  },
+  {
+   "name": "Baktyn Line",
+   "cluster": "C4",
+   "position": {
+    "x": 18337.90625,
+    "y": 8685.8125
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 1435.0,
+     "dy": 0.0,
+     "radius": 5700.0,
+     "length": 12600.0,
+     "rot": -90
+    }
+   ]
+  },
+  {
+   "name": "Lisna",
+   "cluster": "C4",
+   "position": {
+    "x": 58160.90625,
+    "y": 36973.8125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": -2445.0,
+     "dy": 1965.0,
+     "radius": 10000.0
+    }
+   ]
+  },
+  {
+   "name": "Mortar Pits",
+   "cluster": "C5",
+   "position": {
+    "x": 64278.4296875,
+    "y": 86740.9375
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": -684.23828125,
+     "dy": -2065.1328125,
+     "radius": 7000.0
+    }
+   ]
+  },
+  {
+   "name": "Chervono Oskol Dam",
+   "cluster": "C5",
+   "position": {
+    "x": 109175.40625,
+    "y": 11715.6015625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 450.2890625,
+     "dy": -998.7451171875,
+     "extX": 3300,
+     "extY": 4450,
+     "rot": -14.43227481842041
+    }
+   ]
+  },
+  {
+   "name": "Izyim Line North",
+   "cluster": "D1",
+   "position": {
+    "x": -100605.46875,
+    "y": 48426.96875
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 10000.0
+    }
+   ]
+  },
+  {
+   "name": "Izyim Line South",
+   "cluster": "D1",
+   "position": {
+    "x": -109857.4765625,
+    "y": 97305.515625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 10000,
+     "extY": 10000,
+     "rot": 15.014269828796387
+    }
+   ]
+  },
+  {
+   "name": "River Crossing",
+   "cluster": "D2",
+   "position": {
+    "x": -29427.0859375,
+    "y": 60844.8125
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 3700,
+     "extY": 4300,
+     "rot": 0
+    }
+   ]
+  },
+  {
+   "name": "Oxbow",
+   "cluster": "D2",
+   "position": {
+    "x": -19604.134765625,
+    "y": 69542.9609375
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": -1771.318359375,
+     "dy": 981.3515625,
+     "radius": 6000.0
+    }
+   ]
+  },
+  {
+   "name": "Crossroads",
+   "cluster": "D3",
+   "position": {
+    "x": -26365.103515625,
+    "y": 9398.71875
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 7500.0
+    }
+   ]
+  },
+  {
+   "name": "Fedroenka St.",
+   "cluster": "D3",
+   "position": {
+    "x": -39023.5390625,
+    "y": -1652.48095703125
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": -1452.61328125,
+     "dy": -968.87158203125,
+     "radius": 4000.0,
+     "length": 8400.0,
+     "rot": -69.97695112228394
+    }
+   ]
+  },
+  {
+   "name": "Sadova",
+   "cluster": "D3",
+   "position": {
+    "x": -26536.861328125,
+    "y": -20241.705078125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": -700.865234375,
+     "dy": -2384.1953125,
+     "radius": 5000.0
+    }
+   ]
+  },
+  {
+   "name": "Northern Outskirts",
+   "cluster": "D4",
+   "position": {
+    "x": 11540.53125,
+    "y": -63011.078125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": -1800.0,
+     "dy": 1495.0,
+     "radius": 9000.0
+    }
+   ]
+  },
+  {
+   "name": "Baktyn Road",
+   "cluster": "D4",
+   "position": {
+    "x": -9189.876953125,
+    "y": -42613.32421875
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": -2196.642578125,
+     "dy": 150.390625,
+     "radius": 5200.0,
+     "length": 12000.0,
+     "rot": -137.88938903808594
+    }
+   ]
+  },
+  {
+   "name": "Abandoned Farmstead",
+   "cluster": "D5",
+   "position": {
+    "x": 98121.0625,
+    "y": -60477.6328125
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 2250,
+     "extY": 3405.8310546875,
+     "rot": -20.485061645507812
+    }
+   ]
+  },
+  {
+   "name": "T-Position",
+   "cluster": "D5",
+   "position": {
+    "x": 85254.765625,
+    "y": -42722.23828125
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": -1835.7890625,
+     "dy": -1027.27734375,
+     "radius": 4500.0,
+     "length": 7000.0,
+     "rot": -105.4804573059082
+    }
+   ]
+  },
+  {
+   "name": "Izyim Line North",
+   "cluster": "E1",
+   "position": {
+    "x": -100584.46875,
+    "y": 48465.96875
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 10000.0
+    }
+   ]
+  },
+  {
+   "name": "Riverside",
+   "cluster": "E1",
+   "position": {
+    "x": -58917.1875,
+    "y": 57303.421875
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 571.0,
+     "dy": -2270.078125,
+     "radius": 4700.0,
+     "length": 13700.0,
+     "rot": -120.01573371887207
+    }
+   ]
+  },
+  {
+   "name": "Partisan St.",
+   "cluster": "E2",
+   "position": {
+    "x": -79004.671875,
+    "y": -14520.7158203125
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 2013.09375,
+     "dy": -297.6025390625,
+     "radius": 6000.0,
+     "length": 11000.0,
+     "rot": -133.50513076782227
+    }
+   ]
+  },
+  {
+   "name": "Balka",
+   "cluster": "E2",
+   "position": {
+    "x": -96949.703125,
+    "y": -49248.078125
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": -4317.9453125,
+     "dy": -1114.62890625,
+     "radius": 3600.0,
+     "length": 12700.0,
+     "rot": -72.95522117614746
+    }
+   ]
+  },
+  {
+   "name": "Sadova",
+   "cluster": "E3",
+   "position": {
+    "x": -26408.548828125,
+    "y": -21133.2109375
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": -914.2734375,
+     "dy": -1408.759765625,
+     "radius": 5000.0
+    }
+   ]
+  },
+  {
+   "name": "Baktyn Road",
+   "cluster": "E3",
+   "position": {
+    "x": -9190.859375,
+    "y": -40417.171875
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": -2243.60546875,
+     "dy": -2014.06640625,
+     "radius": 5200.0,
+     "length": 12000.0,
+     "rot": -138.08593702316284
+    }
+   ]
+  },
+  {
+   "name": "Forestbelt",
+   "cluster": "E3",
+   "position": {
+    "x": -42179.1015625,
+    "y": -70677.890625
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 5000.0,
+     "length": 9800.0,
+     "rot": -49.628604888916016
+    }
+   ]
+  },
+  {
+   "name": "Ridgeline",
+   "cluster": "E3",
+   "position": {
+    "x": -62134.7734375,
+    "y": -35877.390625
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 6574.671875,
+     "dy": 2093.71875,
+     "radius": 5000.0,
+     "length": 9800.0,
+     "rot": -72.3357982635498
+    }
+   ]
+  },
+  {
+   "name": "Baktyn Line",
+   "cluster": "E4",
+   "position": {
+    "x": 18858.640625,
+    "y": 8569.40625
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": 945.0,
+     "dy": 0.0,
+     "radius": 5700.0,
+     "length": 12600.0,
+     "rot": -90
+    }
+   ]
+  },
+  {
+   "name": "T-Position",
+   "cluster": "E4",
+   "position": {
+    "x": 85748.640625,
+    "y": -41715.59375
+   },
+   "geometry": [
+    {
+     "type": "capsule",
+     "dx": -2231.7890625,
+     "dy": -1860.2578125,
+     "radius": 4500.0,
+     "length": 7000.0,
+     "rot": -107.12677955627441
+    }
+   ]
+  },
+  {
+   "name": "Lisna",
+   "cluster": "E5",
+   "position": {
+    "x": 57956.125,
+    "y": 35296.5625
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": -2155.0,
+     "dy": 3460.0,
+     "radius": 10000.0
+    }
+   ]
+  },
+  {
+   "name": "Mortar Pits",
+   "cluster": "E5",
+   "position": {
+    "x": 64306.125,
+    "y": 85571.5625
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": -720.0,
+     "dy": -895.0,
+     "radius": 7000.0
+    }
+   ]
+  },
+  {
+   "name": "Main",
+   "cluster": "00",
+   "position": {
+    "x": -141048.015625,
+    "y": 41812.9921875
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": -83192.5625,
+     "dy": 171636.0390625,
+     "extX": 1360,
+     "extY": 1360,
+     "rot": -2.044830560684204
+    },
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 8821.773438
+    }
+   ]
+  },
+  {
+   "name": "Main",
+   "cluster": "Z",
+   "position": {
+    "x": 142306.796875,
+    "y": 41345.3671875
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 10557.192383
+    }
+   ]
+  }
+ ],
+ "Oskil River Seed v1": [
+  {
+   "name": "Oskil Forest",
+   "cluster": "01",
+   "position": {
+    "x": 25572.109375,
+    "y": 69740.390625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": -1276.130859375,
+     "dy": -11.75,
+     "extX": 7000,
+     "extY": 7000,
+     "rot": -87.0025405883789
+    }
+   ]
+  },
+  {
+   "name": " Position Fedor",
+   "cluster": "02",
+   "position": {
+    "x": -14679.439453125,
+    "y": 87594.9140625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 5116.39208984375,
+     "extY": 6615.5341796875,
+     "rot": 0
+    }
+   ]
+  },
+  {
+   "name": "Riverside Fortifications",
+   "cluster": "03",
+   "position": {
+    "x": -48493.296875,
+    "y": 85619.546875
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 770.63671875,
+     "dy": 311.7734375,
+     "extX": 5772.2021484375,
+     "extY": 10115.53515625,
+     "rot": 20.976579666137695
+    }
+   ]
+  },
+  {
+   "name": "Main",
+   "cluster": "Z",
+   "position": {
+    "x": -41104.953125,
+    "y": 133567.78125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 13685.275391
+    }
+   ]
+  },
+  {
+   "name": "Main",
+   "cluster": "00",
+   "position": {
+    "x": 58974.671875,
+    "y": 39502.3125
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": -407.9765625,
+     "dy": -35.34375,
+     "radius": 8861.179688
+    }
+   ]
+  }
+ ],
+ "Oskil River Seed v2": [
+  {
+   "name": "Partisan St.",
+   "cluster": "01",
+   "position": {
+    "x": -73533.4375,
+    "y": -16920.880859375
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": -1276.1328125,
+     "dy": -11.748046875,
+     "extX": 7000,
+     "extY": 7000,
+     "rot": -87.0025405883789
+    }
+   ]
+  },
+  {
+   "name": "Fedroenka St.",
+   "cluster": "02",
+   "position": {
+    "x": -41599.2578125,
+    "y": -2293.267578125
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 4677.6533203125,
+     "extY": 6478.69970703125,
+     "rot": -71.13566589355469
+    }
+   ]
+  },
+  {
+   "name": "Oskil Centre",
+   "cluster": "03",
+   "position": {
+    "x": -21767.548828125,
+    "y": 19900.97265625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 1104.77734375,
+     "dy": 2793.048828125,
+     "extX": 7000,
+     "extY": 7000,
+     "rot": -1.393484115600586
+    }
+   ]
+  },
+  {
+   "name": "Main",
+   "cluster": "Z",
+   "position": {
+    "x": 21403.8828125,
+    "y": 42528.87109375
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 13685.275391
+    }
+   ]
+  },
+  {
+   "name": "Main",
+   "cluster": "00",
+   "position": {
+    "x": -111974.6953125,
+    "y": -3859.787109375
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": -407.9765625,
+     "dy": -35.342529296875,
+     "radius": 8861.179688
+    }
+   ]
+  }
+ ],
+ "Oskil River Skirmish v1": [
+  {
+   "name": "Oskil Church",
+   "cluster": "01",
+   "position": {
+    "x": -27049.837890625,
+    "y": 21178.095703125
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 2400,
+     "extY": 2400,
+     "rot": 91.3751220703125
+    }
+   ]
+  },
+  {
+   "name": "Municipal Office",
+   "cluster": "01",
+   "position": {
+    "x": -56871.7890625,
+    "y": -4131.060546875
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 2400,
+     "extY": 2400,
+     "rot": -73
+    }
+   ]
+  },
+  {
+   "name": "Partizan Street",
+   "cluster": "02",
+   "position": {
+    "x": -81433.4453125,
+    "y": -10725.220703125
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 3691.63134765625,
+     "extY": 3383.88916015625,
+     "rot": -83
+    }
+   ]
+  },
+  {
+   "name": "Kirova",
+   "cluster": "03",
+   "position": {
+    "x": -24108.0859375,
+    "y": -930.4151000976562
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 2400,
+     "extY": 3400,
+     "rot": -91
+    }
+   ]
+  },
+  {
+   "name": "Bakhtyn Creek",
+   "cluster": "01",
+   "position": {
+    "x": -10359.1181640625,
+    "y": -2045.968017578125
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": -124.6953125,
+     "dy": 8.7196044921875,
+     "extX": 2400,
+     "extY": 3200,
+     "rot": -94.63081502914429
+    }
+   ]
+  },
+  {
+   "name": "Fedroenka Street",
+   "cluster": "01",
+   "position": {
+    "x": -40824.23828125,
+    "y": -2486.97900390625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 3604.113525390625,
+     "extY": 6086.42822265625,
+     "rot": -71
+    }
+   ]
+  },
+  {
+   "name": "Sadova",
+   "cluster": "01",
+   "position": {
+    "x": -28112.06640625,
+    "y": -21672.275390625
+   },
+   "geometry": [
+    {
+     "type": "box",
+     "dx": 0.0,
+     "dy": 0.0,
+     "extX": 3000,
+     "extY": 2400,
+     "rot": -181.62125396728516
+    }
+   ]
+  },
+  {
+   "name": "Main",
+   "cluster": "Z",
+   "position": {
+    "x": -22856.234375,
+    "y": -56522.21484375
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 5500.0
+    }
+   ]
+  },
+  {
+   "name": "Main",
+   "cluster": "00",
+   "position": {
+    "x": -37775.3515625,
+    "y": 43442.38671875
+   },
+   "geometry": [
+    {
+     "type": "sphere",
+     "dx": 0.0,
+     "dy": 0.0,
+     "radius": 4500.0
+    }
+   ]
+  }
+ ],
  "PacificProvingGrounds AAS v1": [
   {
    "name": "Warehouse",
