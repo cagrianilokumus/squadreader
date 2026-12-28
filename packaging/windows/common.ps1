@@ -45,6 +45,65 @@ function Test-SqrServiceAccount([string]$user) {
     return $user -match '^(NT AUTHORITY\\)?(SYSTEM|LOCAL SERVICE|NETWORK SERVICE)$'
 }
 
+function Invoke-SqrIcacls([string[]]$IcaclsArgs) {
+    & "$env:SystemRoot\System32\icacls.exe" @IcaclsArgs /Q | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "icacls $($IcaclsArgs -join ' ') failed ($LASTEXITCODE)" }
+}
+
+function Protect-SqrFolder([string]$User, [string[]]$DataDirs) {
+    # An administrator runs the scripts and the Python in this folder, so only
+    # administrators may change them. The reader's account (the game server's,
+    # which faces the internet) gets its data folders and its config, no more.
+    #
+    # Not granting it the folder is not enough: anything under C:\ inherits
+    # Modify for Authenticated Users. So stop inheriting, and give every
+    # account that had access read only, Administrators and SYSTEM excepted.
+    # Not with icacls: it refuses the SID of a deleted account (error 1332),
+    # and its /grant:r keeps entries that have other inheritance flags.
+    $admins = @("S-1-5-32-544", "S-1-5-18")
+    # An owner can always rewrite permissions, and whoever unzipped this owns it.
+    Invoke-SqrIcacls @($SqrRoot, "/setowner", "*S-1-5-32-544", "/T", "/C")
+    $old = (Get-Acl -LiteralPath $SqrRoot).GetAccessRules(
+        $true, $true, [Security.Principal.SecurityIdentifier])
+    $new = New-Object Security.AccessControl.DirectorySecurity
+    $new.SetAccessRuleProtection($true, $false)
+    foreach ($rule in $old) { if ($rule.AccessControlType -eq "Deny") { $new.AddAccessRule($rule) } }
+    $sids = $admins + @($old | Where-Object { $_.AccessControlType -eq "Allow" } |
+        ForEach-Object { $_.IdentityReference.Value })
+    foreach ($sid in ($sids | Select-Object -Unique)) {
+        if ($sid -eq "S-1-3-0") { continue }     # CREATOR OWNER
+        $rights = $(if ($admins -contains $sid) { "FullControl" } else { "ReadAndExecute" })
+        $new.AddAccessRule((New-Object Security.AccessControl.FileSystemAccessRule(
+            (New-Object Security.Principal.SecurityIdentifier $sid), $rights,
+            "ContainerInherit, ObjectInherit", "None", "Allow")))
+    }
+    # Not Set-Acl: it rewrites owner and audit entries too.
+    $dir = Get-Item -LiteralPath $SqrRoot
+    if ($PSVersionTable.PSVersion.Major -ge 6) { [IO.FileSystemAclExtensions]::SetAccessControl($dir, $new) }
+    else { $dir.SetAccessControl($new) }
+
+    Invoke-SqrIcacls @($SqrRoot, "/grant", "${User}:(OI)(CI)RX")
+    foreach ($d in $DataDirs) {
+        Invoke-SqrIcacls @((Join-Path $SqrRoot $d), "/grant", "${User}:(OI)(CI)M")
+    }
+    # The owner may edit the config over FTP as that account; it only decides
+    # what the reader does.
+    Invoke-SqrIcacls @((Join-Path $SqrRoot "sqreader.config.json"), "/grant", "${User}:M")
+    Protect-SqrCreds $User
+}
+
+function Protect-SqrCreds([string]$User) {
+    # .env.agent holds the enrolment secret: administrators and the reader
+    # only. It is created empty (= not enrolled) because the reader, which
+    # fills it when it redeems state\enroll-token.txt, cannot add files here.
+    $creds = Join-Path $SqrRoot ".env.agent"
+    if (-not (Test-Path -LiteralPath $creds)) { [IO.File]::WriteAllText($creds, "") }
+    Invoke-SqrIcacls @($creds, "/setowner", "*S-1-5-32-544")
+    Invoke-SqrIcacls @($creds, "/reset")
+    Invoke-SqrIcacls @($creds, "/inheritance:r", "/grant:r", "*S-1-5-32-544:F", "*S-1-5-18:F")
+    Invoke-SqrIcacls @($creds, "/grant", "${User}:M")
+}
+
 function Register-SqrTask {
     # One scheduled task, run as the account that runs the game server.
     #   S4U          : "run whether the user is logged on or not", no stored

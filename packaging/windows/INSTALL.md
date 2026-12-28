@@ -56,7 +56,10 @@ on. To switch it on without running a command on the machine:
 
 The log then shows `[enroll] enrolling from enroll-token.txt`,
 `enrolled as agent_id=…` and `central push -> https://squadreader.com`, and the
-token file is gone. The credentials are kept in `.env.agent` in this folder.
+token file is gone. The credentials are kept in `.env.agent` in this folder,
+which the reader takes away from the groups every local user is in (Users,
+Authenticated Users, Everyone); accounts the folder names on their own keep
+the access they had.
 
 To enrol again (a new token, or every push failing with `HTTP 401`), first
 rename `.env.agent` aside, then repeat steps 2 and 3: while `.env.agent`
@@ -97,7 +100,8 @@ in this mode. The control files in `state\` (see below) work the same.
 
 1. Unzip the package to a folder of its own, ideally without spaces, e.g.
    `C:\sqreader\<server-name>\`. That folder **is** the installation: logs,
-   recordings and the config live in it.
+   recordings and the config live in it. Keep it outside the game server's own
+   folder, which the game's account can usually rename and replace.
 2. Open **PowerShell as administrator** in that folder.
 3. Run, with the game port of the server to read:
 
@@ -105,7 +109,7 @@ in this mode. The control files in `state\` (see below) work the same.
    powershell -ExecutionPolicy Bypass -File .\install.ps1 -SquadPort 11271 -ServerId bluefang
    ```
 
-The installer stops at the first problem, and changes nothing until its
+The installer stops at the first problem, and registers nothing until its
 checks pass. It:
 
 1. runs the bundled Python's `version` and `selftest`;
@@ -114,8 +118,10 @@ checks pass. It:
 3. finds the Windows account the Squad server runs as. The reader runs as the
    **same account**: Windows lets an account read its own processes' memory,
    so no administrator rights are needed;
-4. lets that account write this folder (`recordings\`, `stats\`, `logs\`,
-   `state\`, and its enrolment file);
+4. lets that account write `recordings\`, `stats\`, `logs\`, `state\`, the
+   config and its enrolment file. The rest of the folder (the scripts, the
+   Python and the app, which you run as administrator) becomes read-only for
+   every account but Administrators and SYSTEM;
 5. runs `diagnose --deep` **as that account** and saves the result to
    `diagnose-install.txt`. This proves the reader can see the game before
    anything is registered;
@@ -200,10 +206,14 @@ without anyone running a command on the machine:
 | `sqreader.restart` | the reader restarts cleanly within seconds (to pick up a config change or an enrolment) |
 | `sqreader.stop` | the reader stops cleanly and the task ends (start it again with `sqreaderctl.ps1 start`) |
 
+After `install.ps1`, `.env.agent` is an empty file until the machine is enrolled.
+To enrol again with a new token, empty it first (the reader's account may write
+it, but not create it).
+
 ## Update
 
 1. `.\sqreaderctl.ps1 stop`
-2. delete the `python\` and `app\` folders
+2. as administrator, delete the `python\` and `app\` folders
 3. unzip the new package over this folder (config, recordings, stats and logs
    are kept)
 4. run `install.ps1` again with the same options

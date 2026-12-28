@@ -273,6 +273,31 @@ def test_linux_cache_keeps_absolute_addresses(on_linux, cache):
 # --------------------------------------------- the shape Windows really has
 
 
+def test_region_for_forgets_the_old_maps_on_refresh(monkeypatch):
+    """The index is keyed on id(maps), and CPython reuses a freed list's
+    address: after two refreshes with as many regions, the stale index passed
+    for the current one and region_for answered from maps long gone."""
+    from sqreader import mem
+
+    gen = iter(range(1, 10_000))
+
+    def fresh_maps(*_a):
+        base = next(gen) << 32
+        return [MapRegion(base + i * 0x2000, base + i * 0x2000 + 0x1000, "rw-p", 0, "", 0, "")
+                for i in range(8)]
+
+    monkeypatch.setattr(mem, "parse_maps", fresh_maps)
+    monkeypatch.setattr(mem.sys, "platform", "linux")
+    pm = ProcessMemory.__new__(ProcessMemory)
+    pm.pid, pm._maps = 1, None
+    for _ in range(200):
+        pm.refresh_maps()
+        pm.refresh_maps()
+        first = pm.maps[0].start
+        found = pm.region_for(first)
+        assert found is not None and found.start == first
+
+
 def test_region_for_agrees_with_a_linear_walk():
     """region_for became a binary search (45k regions on a real Windows
     server made the walk take minutes). Same answer, everywhere."""

@@ -232,6 +232,10 @@ class ProcessMemory:
         return self._maps
 
     def refresh_maps(self) -> None:
+        # region_for's index is keyed on the list's id, which a freed list
+        # hands on: two refreshes later the new list can sit at the old one's
+        # address, and with as many regions the stale index would look current.
+        self._region_index: tuple | None = None
         if sys.platform == "win32":
             self._maps = [MapRegion(*r)
                           for r in winproc.query_regions(self._win_handle())]

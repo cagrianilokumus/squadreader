@@ -12,8 +12,9 @@
     1. checks the bundled Python runs (version + selftest)
     2. writes sqreader.config.json (which game server to read)
     3. finds the Windows account the game server runs as
-    4. lets that account write this folder (recordings, stats, logs, state,
-       and its enrolment file)
+    4. lets that account write its data (recordings, stats, logs, state, the
+       config and its enrolment file) and makes the rest of this folder, which
+       an administrator runs, read-only for everyone else
     5. runs `diagnose --deep` AS that account, to prove it can read the game
     6. registers the task "sqreader-<ServerId>" (at boot, restarts on failure,
        below-normal priority, CPU capped, daily clean-up of old recordings)
@@ -141,13 +142,7 @@ catch { throw "127.0.0.1:$HttpPort is already in use on this machine; re-run wit
 $dataDirs = @("recordings", "stats", "logs", "state")
 foreach ($d in $dataDirs) { New-Item -ItemType Directory -Force -Path (Join-Path $SqrRoot $d) | Out-Null }
 if (-not $CurrentUserInteractive) {
-    # Modify on the folder itself too: the reader writes its enrolment
-    # (.env.agent) next to the config when it enrols from enroll-token.txt.
-    & icacls $SqrRoot /grant "${User}:(OI)(CI)M" /Q | Out-Null
-    foreach ($d in $dataDirs) {
-        & icacls (Join-Path $SqrRoot $d) /grant "${User}:(OI)(CI)M" /Q | Out-Null
-        if ($LASTEXITCODE -ne 0) { throw "icacls could not grant $User access to $d" }
-    }
+    Protect-SqrFolder -User $User -DataDirs $dataDirs
 }
 
 $cfg = [pscustomobject]@{
@@ -190,8 +185,7 @@ Write-Sqr "diagnose: all checks passed (saved to diagnose-install.txt)"
 if ($EnrollToken) {
     Write-Sqr "enrolling against $CentralUrl"
     if ((Invoke-SqrCli @("enroll", $EnrollToken, "--central-url", $CentralUrl)) -ne 0) { throw "enroll failed" }
-    $creds = Join-Path $SqrRoot ".env.agent"
-    & icacls $creds /inheritance:r /grant:r "*S-1-5-32-544:F" "*S-1-5-18:F" "${User}:R" /Q | Out-Null
+    if (-not $CurrentUserInteractive) { Protect-SqrCreds $User }   # enroll replaced the file
 }
 
 # --- 9. the scheduled tasks ------------------------------------------------------------------------
