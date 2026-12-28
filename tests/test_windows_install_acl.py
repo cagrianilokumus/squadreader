@@ -113,6 +113,6 @@ def test_the_readers_account_can_write_its_data_and_nothing_else(tmp_path, shell
                            "create in state"}, after
 
     acl = subprocess.run(["powershell", "-NoProfile", "-Command",
-                          f"(Get-Acl -LiteralPath '{root / '.env.agent'}').Sddl"],
+                          f"[IO.File]::GetAccessControl('{root / '.env.agent'}').Sddl"],
                          check=True, capture_output=True, text=True).stdout
     assert acl.count("(A;") == 3 and ";;;BU)" not in acl and ";;;AU)" not in acl, acl

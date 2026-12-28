@@ -63,8 +63,13 @@ function Protect-SqrFolder([string]$User, [string[]]$DataDirs) {
     $admins = @("S-1-5-32-544", "S-1-5-18")
     # An owner can always rewrite permissions, and whoever unzipped this owns it.
     Invoke-SqrIcacls @($SqrRoot, "/setowner", "*S-1-5-32-544", "/T", "/C")
-    $old = (Get-Acl -LiteralPath $SqrRoot).GetAccessRules(
-        $true, $true, [Security.Principal.SecurityIdentifier])
+    # .NET rather than Get-Acl/Set-Acl: Set-Acl rewrites owner and audit entries
+    # too, and neither loads in a 5.1 that inherited PowerShell 7's module path.
+    $dir = Get-Item -LiteralPath $SqrRoot
+    $ps7 = $PSVersionTable.PSVersion.Major -ge 6
+    if ($ps7) { $acl = [IO.FileSystemAclExtensions]::GetAccessControl($dir) }
+    else { $acl = $dir.GetAccessControl() }
+    $old = $acl.GetAccessRules($true, $true, [Security.Principal.SecurityIdentifier])
     $new = New-Object Security.AccessControl.DirectorySecurity
     $new.SetAccessRuleProtection($true, $false)
     foreach ($rule in $old) { if ($rule.AccessControlType -eq "Deny") { $new.AddAccessRule($rule) } }
@@ -77,9 +82,7 @@ function Protect-SqrFolder([string]$User, [string[]]$DataDirs) {
             (New-Object Security.Principal.SecurityIdentifier $sid), $rights,
             "ContainerInherit, ObjectInherit", "None", "Allow")))
     }
-    # Not Set-Acl: it rewrites owner and audit entries too.
-    $dir = Get-Item -LiteralPath $SqrRoot
-    if ($PSVersionTable.PSVersion.Major -ge 6) { [IO.FileSystemAclExtensions]::SetAccessControl($dir, $new) }
+    if ($ps7) { [IO.FileSystemAclExtensions]::SetAccessControl($dir, $new) }
     else { $dir.SetAccessControl($new) }
 
     Invoke-SqrIcacls @($SqrRoot, "/grant", "${User}:(OI)(CI)RX")

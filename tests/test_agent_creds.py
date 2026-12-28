@@ -62,9 +62,10 @@ def test_windows_acl_drops_the_groups_everyone_is_in(tmp_path):
                    check=True, capture_output=True)
 
     def sddl(path):
+        # Not Get-Acl: it does not load when PowerShell 7 started this run.
         return subprocess.run(
             ["powershell", "-NoProfile", "-Command",
-             f"(Get-Acl -LiteralPath '{path}').Sddl"],
+             f"[IO.File]::GetAccessControl('{path}').Sddl"],
             check=True, capture_output=True, text=True).stdout
 
     plain = tmp_path / "plain.txt"
