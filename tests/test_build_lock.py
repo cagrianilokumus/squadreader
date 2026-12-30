@@ -141,6 +141,56 @@ def test_selftest_passes_on_a_working_install(capsys):
     assert "PASS" in capsys.readouterr().out
 
 
+def test_selftest_catches_wrong_results_without_asserts():
+    """The released binary is compiled with --python-flag=no_asserts, which is
+    `python -O`: comparisons written as asserts were not in it at all, and a
+    decompressor returning garbage passed."""
+    import subprocess
+    import sys
+
+    code = """if True:
+        import argparse, sys, zstandard
+        class Garbage:
+            def decompress(self, blob): return b"garbage"
+        zstandard.ZstdDecompressor = Garbage
+        from sqreader import cli
+        sys.exit(cli.cmd_selftest(argparse.Namespace()))"""
+    r = subprocess.run([sys.executable, "-O", "-c", code],
+                       capture_output=True, text=True, timeout=60)
+    assert r.returncode == 1, r.stdout + r.stderr
+    assert "FAIL  compression" in r.stdout
+
+
+@pytest.mark.parametrize("missing_in", ["walkdelta", "uobject"])
+def test_selftest_without_numpy(missing_in, monkeypatch, capsys):
+    """Fine on an operator's machine, not in a build that is meant to ship it."""
+    from sqreader import cli
+    from sqreader.squad import walkdelta
+    from sqreader.ue import uobject
+
+    monkeypatch.setattr({"walkdelta": walkdelta, "uobject": uobject}[missing_in],
+                        "_np", None)
+    parser = cli.build_parser()
+    assert cli.cmd_selftest(parser.parse_args(["selftest"])) == 0
+    assert "numpy is not available, so it is slower" in capsys.readouterr().out
+    assert cli.cmd_selftest(parser.parse_args(["selftest", "--require-numpy"])) == 1
+    assert "FAIL  object walk" in capsys.readouterr().out
+
+
+def test_selftest_runs_the_numpy_walk(monkeypatch, capsys):
+    np = pytest.importorskip("numpy")
+    from sqreader import cli
+
+    args = cli.build_parser().parse_args(["selftest", "--require-numpy"])
+    assert cli.cmd_selftest(args) == 0
+    assert f"object walk (numpy {np.__version__})" in capsys.readouterr().out
+
+    # A numpy that loads but computes wrongly is caught as well.
+    monkeypatch.setattr(np, "flatnonzero", lambda a: np.arange(3))
+    assert cli.cmd_selftest(args) == 1
+    assert "FAIL  object walk" in capsys.readouterr().out
+
+
 def test_entry_point_module_exists():
     """Nuitka compiles a real __main__; the console-script shim never ships."""
     import sqreader.__main__ as m

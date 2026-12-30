@@ -6,6 +6,21 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- The Linux binary is compiled with pinned versions of Nuitka, numpy and the
+  other packages, checked by hash like the Windows package's. With open ranges
+  a new Nuitka went into 1.5.0 unnoticed; it strips the bundled libraries,
+  which is why that binary is 10 MB smaller than 1.4.10. A pull request that
+  changes the build now compiles the binary.
+- `sqreader selftest` also runs the per-tick object walk and says whether numpy
+  speeds it up. Without numpy the reader is slower and never said so.
+  `selftest --require-numpy` fails instead, and both builds use it.
+
+### Fixed
+- `sqreader selftest` compared its compression and encryption results with
+  `assert`, which the released Linux binary is compiled without, so there it
+  only checked that the calls did not raise.
+
 ## [1.5.0] - 2026-12-30
 
 How a match is scored changes in this release. Run `sqreader stats-elo-recalc`

@@ -524,7 +524,7 @@ Example systemd units and an nginx/Caddy reverse-proxy are in [`deploy/`](deploy
 | `sqreader stats-backfill` | rebuild the stats database from recordings on disk; `--push` publishes them |
 | `sqreader stats-elo-recalc` | recompute every ELO rating from scratch, oldest match first |
 | `sqreader retention` | prune old recordings by age, total size and free disk space |
-| `sqreader selftest` | check that crypto, compression and the bundled data work on this machine |
+| `sqreader selftest` | check that crypto, compression, the bundled data and the object walk work on this machine, and whether numpy speeds the walk up |
 | `sqreader version` | print the build version |
 
 Every command takes `--help`.
