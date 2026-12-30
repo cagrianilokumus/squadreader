@@ -14,8 +14,9 @@ to remove it.
 This is the same data your Squad server already holds. sqreader adds no external
 tracking, and **by default sends nothing anywhere** — every output is a local
 file. The one exception is opt-in and explicit: if you run `sqreader enroll`
-(see "Optional central push" below), finished matches are pushed to a central
-platform that you chose.
+(see "Optional central push" below) and switch push on, finished matches and a
+short summary of the one being played are sent to a central platform that you
+chose.
 
 ## Where it is stored and for how long
 
@@ -55,9 +56,9 @@ if your policy needs one.
 
 ## Optional central push (opt-in, off by default)
 
-sqreader can report **finished** matches to a central platform — for example a
-community website that aggregates several servers' match history and stats. This
-is **off unless you deliberately turn it on**, in two explicit steps:
+sqreader can report matches to a central platform — for example a community
+website that aggregates several servers' match history and stats. This is **off
+unless you deliberately turn it on**, in two explicit steps:
 
 1. `sqreader enroll <token>` — redeem a one-time token from that platform. It
    writes credentials to a `0600` `.env.agent` and binds them to this host.
@@ -69,16 +70,38 @@ A fresh install that never runs `enroll` makes **zero** outbound requests.
 local stats DB already holds — the match summary + full scoreboard, per-player
 stats and ELO, kill events (including positions), and vehicle-usage sessions —
 and, unless you disable it (`push_replay: false`), the match's `.sqrx` replay.
-**The live real-time map is never pushed** — no positions of an in-progress
-match leave the box; only completed matches are sent.
 
-**How it is sent:** each match is gzipped, encrypted with AES-256-GCM (a key
-derived from your per-host enrollment secret), and POSTed over HTTPS. A central
-only accepts matches from agents it enrolled.
+**What is sent while a match is being played** (since 1.4.10), once a minute:
+its match id, map and layer, game mode, elapsed time, number of players and
+player limit, both factions and their tickets, and whether a replay is being
+recorded. The central can show the match as being played now. **No player names,
+no account ids and no positions** of an in-progress match leave the box, and
+the live real-time map is never pushed. This comes with push; it has no switch
+of its own.
 
-**To stop:** delete `.env.agent` (un-enrolls this host), or drop `--push` /
-set `push_enabled: false`. Data you already pushed lives on the central
-platform — deleting it there is that operator's responsibility; ask them.
+**What is sent about the reader itself:** once a minute its version, the
+operating system's name, its update channel, how long it has been running and
+how often it was started; every five minutes also the Squad build, the engine
+version, and whether it still reads the game correctly, naming any field it
+cannot place. It also asks the central for signed updates to its offsets and to
+itself. Enrolling sends the token, the operating system's name and a hash that
+identifies this host.
+
+**Enrolled, but push off:** none of the above, with one exception. While the
+reader cannot read the game (the server is down, or a Squad update moved
+something) it reports that, with the error, and asks for signed updates, so
+that it can be repaired remotely.
+
+**How it is sent:** over HTTPS. On top of that, everything but the enrollment
+itself and the `.sqrx` replay is gzipped and encrypted with AES-256-GCM (a key
+derived from your per-host enrollment secret). The replay file goes as it is on
+disk; its match id, size and checksum go with it encrypted. A central only
+accepts matches from agents it enrolled.
+
+**To stop:** drop `--push` / set `push_enabled: false`, or delete `.env.agent`
+to un-enroll this host, which also ends the exception above; then restart the
+reader. Data you already pushed lives on the central platform — deleting it
+there is that operator's responsibility; ask them.
 
 ## How to delete data
 

@@ -15,12 +15,13 @@ Fixed, and "Updates" in the README).
 ### Added
 - The reader runs beside a Windows Squad server (`SquadGameServer.exe`). It
   opens the game with read access only and runs as the game's own account.
-  `packaging/windows/build.ps1` builds a self-contained package with its own
-  Python; `install.ps1` in it registers the reader as a scheduled task, and a
-  hosting panel can run it as a plain process instead. The installer makes the
-  folder read-only for that account except for its data, its config and its
-  enrolment. Self-update stays off on Windows: a new version is installed by
-  hand. `packaging/windows/INSTALL.md` is the guide (#14, erol1210).
+  Each release now carries a self-contained package with its own Python,
+  `sqreader-<version>-windows-x64.zip`; `install.ps1` in it registers the
+  reader as a scheduled task, and a hosting panel can run it as a plain
+  process instead. The installer makes the folder read-only for that account
+  except for its data, its config and its enrolment. Self-update stays off on
+  Windows: a new version is installed by hand.
+  `packaging/windows/INSTALL.md` is the guide (#14, erol1210).
 - `sqreader diagnose` checks whether this machine can run the reader and writes
   one report to send back: the account, the game process, memory access, the
   build and the server log, plus one snapshot with `--deep`. On a shared
@@ -84,6 +85,12 @@ Fixed, and "Updates" in the README).
   in Squad v10.6.3, seen on Windows (#14, erol1210).
 - A config file saved as UTF-8 with a BOM, which Windows PowerShell 5.1 does,
   failed to parse and was ignored without a word (#14, erol1210).
+- The README and `PRIVACY.md` still said that nothing is sent before a match is
+  over. Since 1.4.10 a reader with push switched on also sends a summary of the
+  match being played, once a minute: map, mode, elapsed time, number of players,
+  factions, tickets, and whether a replay is being recorded. No names and no
+  positions. Both now say so, list what the reader reports about itself, and no
+  longer claim that the replay file is encrypted beyond HTTPS.
 - `scripts/fetch_capzones.py --only` (and `--limit`) wrote just the layers it
   had processed and dropped every other layer from `capzones.json`. A filtered
   run now adds to the file; only a full run rebuilds it

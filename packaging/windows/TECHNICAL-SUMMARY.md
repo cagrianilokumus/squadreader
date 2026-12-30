@@ -102,8 +102,11 @@ hosting panel, or Task Scheduler
 - Outbound: **none by default.** Only when enrolled with squadreader.com
   (`-EnrollToken`) AND publishing is switched on (`-Push`, or `push_enabled`
   in `sqreader.config.json`), finished matches (statistics and the replay
-  file) are sent there over HTTPS (443) after each round, plus a periodic
-  health check-in. Nothing is sent live. Enrolled but NOT publishing, it
+  file) are sent there over HTTPS (443) after each round, plus a health
+  check-in. Once a minute that check-in carries a summary of the match being
+  played: map, mode, elapsed time, number of players, factions, tickets, and
+  whether a replay is being recorded; no names and no positions. Enrolled
+  but NOT publishing, it
   contacts squadreader.com only while it cannot read the game (for example
   during the server's daily restart): a health check-in saying so, and a
   request for a signed offset update. Without enrolment it never connects
