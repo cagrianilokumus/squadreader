@@ -90,14 +90,15 @@ python3 -m nuitka \
 # ---------------------------------------------------------------- smoke test
 # A binary that starts is not a binary that works. `selftest` exercises the
 # fragile parts THROUGH THE ARTIFACT (not the build venv): cryptography's Rust
-# extension against system OpenSSL, the zstandard C extension, and whether
-# data/static actually got embedded.
+# extension against system OpenSSL, the zstandard C extension, numpy, and
+# whether data/static actually got embedded. --require-numpy because the reader
+# runs without numpy too, only slower, so a build that lost it would pass.
 BIN="build/$OUT"
 echo "[build] smoke test ..."
 "./$BIN" version
 "./$BIN" version --json | grep -q '"compiled": true' \
   || { echo "FAIL: artifact does not report itself as compiled"; exit 1; }
-"./$BIN" selftest \
+"./$BIN" selftest --require-numpy \
   || { echo "FAIL: selftest failed inside the artifact"; exit 1; }
 if [ "$LOCKED" != "0" ]; then
   "./$BIN" version | grep -q "$CENTRAL_URL" \

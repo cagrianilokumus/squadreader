@@ -9,7 +9,9 @@
 #
 # Trigger manually (Actions -> Build agent -> Run workflow) or by pushing a
 # v* tag. Nothing runs on ordinary pushes; compiling on every commit would burn
-# private-repo minutes for no benefit.
+# minutes for no benefit. A pull request that changes how the binary is built
+# compiles it once and publishes nothing: before that, such a change was first
+# tried by the release itself.
 name: Build agent
 
 on:
@@ -21,6 +23,12 @@ on:
         default: true
   push:
     tags: ["v*"]
+  pull_request:
+    paths:
+      - packaging/Dockerfile.build
+      - packaging/requirements-build.txt
+      - packaging/build.sh
+      - .github/workflows/build-agent.yml
 
 permissions:
   contents: write        # publish the binary as a release asset
@@ -62,7 +70,7 @@ jobs:
       # each run so nothing accumulates. This build is UNSIGNED — signing is a
       # separate step before central will actually serve it.
       - name: Publish binary to the ci-build prerelease
-        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        if: ${{ github.event_name == 'workflow_dispatch' && !startsWith(github.ref, 'refs/tags/v') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

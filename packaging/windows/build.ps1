@@ -126,7 +126,7 @@ try {
     & $py -m sqreader.cli version
     if ($LASTEXITCODE -ne 0) { throw "packaged 'version' failed" }
     Say "smoke test: selftest"
-    & $py -m sqreader.cli selftest
+    & $py -m sqreader.cli selftest --require-numpy
     if ($LASTEXITCODE -ne 0) { throw "packaged 'selftest' failed" }
 } finally { Pop-Location }
 

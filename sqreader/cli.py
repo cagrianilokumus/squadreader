@@ -2763,6 +2763,12 @@ def cmd_selftest(args: argparse.Namespace) -> int:
     dies mid-onboarding, replays fail to seal, or maps render blank with
     nothing in the log. The build smoke-tests with this, and install.sh runs it
     before writing units or burning a token.
+
+    numpy is the fourth: without it the reader gives the same results, only
+    slower, and never says so. That is fine on somebody's machine and wrong in
+    a package that is meant to carry it, hence --require-numpy for the builds.
+
+    No `assert` in here: the released binary is compiled without them.
     """
     from .squad.metadata import DEFAULT_DATA_DIR
 
@@ -2778,17 +2784,21 @@ def cmd_selftest(args: argparse.Namespace) -> int:
         else:
             print(f"  ok    {name}{f' ({detail})' if detail else ''}")
 
+    def expect(got: Any, want: Any) -> None:
+        if got != want:
+            raise ValueError("the result is wrong")
+
     def _zstd() -> str:
         import zstandard
         blob = zstandard.ZstdCompressor().compress(b"sqreader" * 64)
-        assert zstandard.ZstdDecompressor().decompress(blob) == b"sqreader" * 64
+        expect(zstandard.ZstdDecompressor().decompress(blob), b"sqreader" * 64)
         return f"{len(blob)} B round-trip"
 
     def _aead() -> str:
         from cryptography.hazmat.primitives.ciphers.aead import AESGCM
         key, nonce = os.urandom(32), os.urandom(12)
         ct = AESGCM(key).encrypt(nonce, b"payload", b"aad")
-        assert AESGCM(key).decrypt(nonce, ct, b"aad") == b"payload"
+        expect(AESGCM(key).decrypt(nonce, ct, b"aad"), b"payload")
         return "AES-256-GCM"
 
     def _sig() -> str:
@@ -2806,11 +2816,40 @@ def cmd_selftest(args: argparse.Namespace) -> int:
             raise FileNotFoundError(f"no metadata tables under {d}")
         return f"{n} tables at {d}"
 
+    def _walk() -> str:
+        # What the reader does every tick: lift the columns out of raw object
+        # records and diff them against the last tick's. Asked of the modules
+        # that use numpy, since they are the ones that swallow a failed import.
+        from .squad.walkdelta import DeltaWalk, _np, full_walk_ledger
+        from .ue import uobject
+        if _np is None or uobject._np is None:
+            if getattr(args, "require_numpy", False):
+                raise ImportError("numpy is not available")
+            return "plain Python; numpy is not available, so it is slower"
+
+        def visit(idx: int, addr: int, serial: int) -> tuple[int, int, Any]:
+            return (1, addr, serial)
+
+        walk = DeltaWalk()
+        records = [(i, (i % 7) * 0x7F0000001000, i) for i in range(2000)]
+        for _tick in range(2):
+            raw = b"".join(uobject._ITEM_RECORD.pack(addr, serial)
+                           for _i, addr, serial in records)
+            rec = _np.frombuffer(raw, dtype=uobject._ITEM_DTYPE)
+            walk.walk(rec["obj"].copy(), rec["serial"].copy(), visit)
+            expect(walk.ledger,
+                   full_walk_ledger((r for r in records if r[1]), visit))
+            records[1] = (1, 0, 0)                      # freed since
+            records[7] = (7, 0x7F0000009000, 5)         # taken since
+            records[8] = (8, records[8][1], 99)         # reused since
+        return f"numpy {_np.__version__}"
+
     print("sqreader selftest")
     check("compression", _zstd)
     check("sealed envelope", _aead)
     check("release signatures", _sig)
     check("bundled metadata", _data)
+    check("object walk", _walk)
     print("PASS" if ok else "FAIL")
     return 0 if ok else 1
 
@@ -3151,7 +3190,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_self = sub.add_parser(
         "selftest",
-        help="verify crypto, compression and bundled data work on this box")
+        help="verify crypto, compression, bundled data and the object walk "
+             "work on this box")
+    p_self.add_argument("--require-numpy", action="store_true",
+                        help="fail when numpy is missing instead of reporting "
+                             "the slower fallback (for builds that ship it)")
     p_self.set_defaults(func=cmd_selftest)
 
     p_da = sub.add_parser(
