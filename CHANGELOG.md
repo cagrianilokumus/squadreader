@@ -6,35 +6,42 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-30
+
+How a match is scored changes in this release. Run `sqreader stats-elo-recalc`
+once after updating, or matches already in the database keep the old rule (see
+Fixed, and "Updates" in the README).
+
 ### Added
+- The reader runs beside a Windows Squad server (`SquadGameServer.exe`). It
+  opens the game with read access only and runs as the game's own account.
+  Each release now carries a self-contained package with its own Python,
+  `sqreader-<version>-windows-x64.zip`; `install.ps1` in it registers the
+  reader as a scheduled task, and a hosting panel can run it as a plain
+  process instead. The installer makes the folder read-only for that account
+  except for its data, its config and its enrolment. Self-update stays off on
+  Windows: a new version is installed by hand.
+  `packaging/windows/INSTALL.md` is the guide (#14, erol1210).
+- `sqreader diagnose` checks whether this machine can run the reader and writes
+  one report to send back: the account, the game process, memory access, the
+  build and the server log, plus one snapshot with `--deep`. On a shared
+  machine other Squad servers are only counted, never described (#14,
+  erol1210).
+- `sqreader supervise` keeps `serve` running where there is no systemd: it
+  restarts it, writes a rotating log, prunes old recordings, caps its CPU on
+  Windows and stops it cleanly through a file. The Windows package runs on it
+  (#14, erol1210).
+- `serve --no-deep-health` turns `/health/deep` off, for a reader whose port
+  others can reach. It shows the game's pid and memory addresses (#14,
+  erol1210).
+- `sqreader custom-map add`, `list` and `remove` register a minimap and its
+  bounds for a modded map, and `/api/custom-maps` serves them. The viewer does
+  not draw them yet (#15, Ilkcant).
 - Oskil River, the map Squad 10.7 brings. Its nine layers (AAS, RAAS and
   Invasion v1/v2, Skirmish v1, Seed v1/v2) get bounds, objectives and the
   minimap, all taken from SquadCalc like the other maps. Its Automation layer
-  is not on SquadCalc; a replay of it still finds the map by its name.
-
-### Fixed
-- `scripts/fetch_capzones.py --only` (and `--limit`) wrote just the layers it
-  had processed and dropped every other layer from `capzones.json`. A filtered
-  run now adds to the file; only a full run rebuilds it.
-
-## [1.4.10] - 2026-10-18
-
-### Added
-- The agent tells central about the match being played right now: map, mode,
-  elapsed time, players, factions, tickets, and whether a replay is being
-  written. squadreader.com showed "Playing now" for one server only, because
-  this was never part of the agent everyone installs. It rides a light
-  check-in every minute; the full one with health and the Squad build stays
-  on five minutes, so the cost per hour does not change.
-- `leaderboard_public: false` hides the leaderboards: `/api/leaderboard`
-  answers 404, the Stats dialog drops its leaderboard tabs and Home its Top
-  Players panel. Profiles, search, weapons, match lists and heatmaps stay
-  public, and an enrolled agent still sends its matches to central, which
-  ranks them on its own boards (#11, r4b2).
-- The replay timeline folds down to its seek bar and controls with a caret
-  beside them, so the moments above the track stop covering the map (#12,
-  r4b2).
-- The home footer links to the GitHub repository (#13, r4b2).
+  is not on SquadCalc; a replay of it still finds the map by its name
+  (#16, Hans-Vader).
 
 ### Fixed
 - A torn read of the team-kill counter latched into a match total for good.
@@ -67,6 +74,48 @@ follows [Semantic Versioning](https://semver.org/).
   claiming 4738 team kills and another 461 deaths, so each is now capped at a
   rate above the 99.9th percentile of real play. Run `stats-elo-recalc` after
   updating; live ELO cannot revise matches it has already applied.
+- An agent with an update staged looked for the gap between two matches only in
+  its five-minute check-in. The gap lasts a minute or two, so the look kept
+  landing inside a match: in the 1.4.10 rollout four busy servers were still on
+  1.4.9 after four hours. It looks on every tick now. The update to this
+  release is still applied by the version already running, so it can take as
+  long as the last one did.
+- The map marker list and the lane graph links are read at the offsets the game
+  itself reports, like the reader's other fields. Both sat 8 bytes further on
+  in Squad v10.6.3, seen on Windows (#14, erol1210).
+- A config file saved as UTF-8 with a BOM, which Windows PowerShell 5.1 does,
+  failed to parse and was ignored without a word (#14, erol1210).
+- The README and `PRIVACY.md` still said that nothing is sent before a match is
+  over. Since 1.4.10 a reader with push switched on also sends a summary of the
+  match being played, once a minute: map, mode, elapsed time, number of players,
+  factions, tickets, and whether a replay is being recorded. No names and no
+  positions. Both now say so, list what the reader reports about itself, and no
+  longer claim that the replay file is encrypted beyond HTTPS.
+- `scripts/fetch_capzones.py --only` (and `--limit`) wrote just the layers it
+  had processed and dropped every other layer from `capzones.json`. A filtered
+  run now adds to the file; only a full run rebuilds it
+  (#16, Hans-Vader).
+
+## [1.4.10] - 2026-10-18
+
+### Added
+- The agent tells central about the match being played right now: map, mode,
+  elapsed time, players, factions, tickets, and whether a replay is being
+  written. squadreader.com showed "Playing now" for one server only, because
+  this was never part of the agent everyone installs. It rides a light
+  check-in every minute; the full one with health and the Squad build stays
+  on five minutes, so the cost per hour does not change.
+- `leaderboard_public: false` hides the leaderboards: `/api/leaderboard`
+  answers 404, the Stats dialog drops its leaderboard tabs and Home its Top
+  Players panel. Profiles, search, weapons, match lists and heatmaps stay
+  public, and an enrolled agent still sends its matches to central, which
+  ranks them on its own boards (#11, r4b2).
+- The replay timeline folds down to its seek bar and controls with a caret
+  beside them, so the moments above the track stop covering the map (#12,
+  r4b2).
+- The home footer links to the GitHub repository (#13, r4b2).
+
+### Fixed
 - On a map change the reader could read memory that no longer held what it
   had held a moment before, and wrote it down: player rows with empty ids,
   names of stray characters and teams in the millions, markers of type "None"

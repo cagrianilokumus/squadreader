@@ -47,9 +47,9 @@ on. To switch it on without running a command on the machine:
      "central_url": "https://squadreader.com", "push_enabled": true }
    ```
 
-   `central_url` is required when the reader was built from source: only a
-   release build carries the address in itself. Without it the enrolment fails
-   with `no central URL`;
+   `central_url` is required: unlike the Linux binary, this package does not
+   carry the address in itself. Without it the enrolment fails with
+   `no central URL`;
 2. put the enrolment token from the squadreader.com setup page in
    `state\enroll-token.txt`;
 3. create an empty `state\sqreader.restart` (or restart the process).
@@ -76,7 +76,7 @@ What the panel needs to know:
 | Scheduling | none needed: old recordings are cleaned up by a thread of this process, 5 minutes after start and then every 24 hours (older than 90 days, beyond 50 GB in total, or when the disk drops under 20 GB free; the newest 3 are always kept). Tune with `--retention-max-age-days`, `--retention-max-total-gb`, `--retention-min-free-gb`, `--retention-every-hours` |
 | Resources | below-normal priority; `--cpu-limit 50` caps it at 50% of one core |
 | Output | every line goes to stdout, for the panel's console view, and with `--log-file` also to `logs\sqreader.log` (rotated at 20 MB, 5 kept) |
-| Network | listens on `--host`:`--port` (127.0.0.1:8081 above: this machine only). To make the replay viewer reachable from outside, use the server's address and a free port, and add `--no-deep-health`: `/health/deep` shows the game's process ID and memory addresses and is meant for this machine only. No outbound connection unless publishing to squadreader.com is switched on |
+| Network | listens on `--host`:`--port` (127.0.0.1:8081 above: this machine only). To make the replay viewer reachable from outside, use the server's address and a free port, and add `--no-deep-health`: `/health/deep` shows the game's process ID and memory addresses and is meant for this machine only. No outbound connection unless it is enrolled with squadreader.com; `TECHNICAL-SUMMARY.md` says what is sent then |
 
 To check that it can read the game, run once from the same folder, as the
 same account, while the server is up:
