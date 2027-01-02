@@ -34,6 +34,7 @@ export const MAP_FALLBACKS: ReadonlyMap<string, FallbackMap> = new Map([
   ["Mestia", { texture: "Mestia", topLeft: { x: -120000, y: -110000 }, bottomRight: { x: 120000, y: 130000 } }],
   ["Mutaha", { texture: "Mutaha", topLeft: { x: -93500, y: -114000 }, bottomRight: { x: 182000, y: 161500 } }],
   ["Narva", { texture: "Narva", topLeft: { x: -138970.6875, y: -140207.4375 }, bottomRight: { x: 141029.375, y: 139792.515625 } }],
+  ["OskilRiver", { texture: "OskilRiver", topLeft: { x: -170000, y: -180000 }, bottomRight: { x: 170000, y: 160000 } }],
   ["Pacific", { texture: "Pacific", topLeft: { x: -201600, y: -201600 }, bottomRight: { x: 201600, y: 201600 } }],
   ["Sanxian", { texture: "Sanxian", topLeft: { x: -230000, y: -205000 }, bottomRight: { x: 230000, y: 255000 } }],
   ["Skorpo", { texture: "Skorpo", topLeft: { x: -360150, y: -360150 }, bottomRight: { x: 324850, y: 324850 } }],

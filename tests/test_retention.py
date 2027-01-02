@@ -14,7 +14,15 @@ import pytest
 
 from sqreader.cli import cmd_retention
 
-GB = 1024 ** 3
+# The size policies take GB, but fractions are fine, so these tests play the
+# same scenarios with MB. At full size a single run wrote 14.5 GB of real files,
+# and pytest keeps the leftovers of the last three runs.
+MB = 1024 ** 2
+
+
+def mb(n):
+    """n MB, in the GB the policy flags take (exact: a power of two)."""
+    return n / 1024
 
 
 def mk(d, name, *, age_days=0.0, size=1024):
@@ -77,10 +85,10 @@ def test_age_policy_keeps_files_inside_the_window(tmp_path):
 
 def test_total_size_policy_drops_oldest_first(tmp_path):
     """Oldest go first so the newest history survives."""
-    a = mk(tmp_path, "a", age_days=30, size=GB // 2)
-    b = mk(tmp_path, "b", age_days=20, size=GB // 2)
-    c = mk(tmp_path, "c", age_days=10, size=GB // 2)
-    assert run(tmp_path, max_total_gb=1.0) == 0
+    a = mk(tmp_path, "a", age_days=30, size=MB // 2)
+    b = mk(tmp_path, "b", age_days=20, size=MB // 2)
+    c = mk(tmp_path, "c", age_days=10, size=MB // 2)
+    assert run(tmp_path, max_total_gb=mb(1)) == 0
     assert not a.exists(), "oldest should go first"
     assert b.exists() and c.exists()
 
@@ -96,14 +104,14 @@ def test_free_space_policy_frees_until_the_floor(tmp_path, monkeypatch):
     """Simulate a nearly-full disk: prune until min-free is satisfied."""
     import shutil
 
-    a = mk(tmp_path, "a", age_days=30, size=GB)
-    b = mk(tmp_path, "b", age_days=20, size=GB)
-    keep = mk(tmp_path, "c", age_days=10, size=GB)
+    a = mk(tmp_path, "a", age_days=30, size=MB)
+    b = mk(tmp_path, "b", age_days=20, size=MB)
+    keep = mk(tmp_path, "c", age_days=10, size=MB)
     monkeypatch.setattr(
         shutil, "disk_usage",
-        lambda _p: type("U", (), {"total": 100 * GB, "used": 98 * GB,
-                                  "free": 2 * GB})())
-    assert run(tmp_path, min_free_gb=4, min_keep=0) == 0
+        lambda _p: type("U", (), {"total": 100 * MB, "used": 98 * MB,
+                                  "free": 2 * MB})())
+    assert run(tmp_path, min_free_gb=mb(4), min_keep=0) == 0
     assert not a.exists() and not b.exists()
     assert keep.exists(), "freed more than the floor required"
 
@@ -130,12 +138,12 @@ def test_unreachable_free_space_target_deletes_nothing(tmp_path, monkeypatch,
     """
     import shutil
 
-    keep = [mk(tmp_path, f"r{i}", age_days=30 + i, size=GB) for i in range(4)]
+    keep = [mk(tmp_path, f"r{i}", age_days=30 + i, size=MB) for i in range(4)]
     monkeypatch.setattr(
         shutil, "disk_usage",
-        lambda _p: type("U", (), {"total": 900 * GB, "used": 899 * GB,
-                                  "free": 1 * GB})())
-    assert run(tmp_path, min_free_gb=50, min_keep=0) == 0
+        lambda _p: type("U", (), {"total": 900 * MB, "used": 899 * MB,
+                                  "free": 1 * MB})())
+    assert run(tmp_path, min_free_gb=mb(50), min_keep=0) == 0
     assert all(p.exists() for p in keep), "wiped the archive for nothing"
     assert "cannot reach" in capsys.readouterr().err
 
@@ -144,12 +152,14 @@ def test_keep_floor_survives_the_free_space_policy(tmp_path, monkeypatch):
     """Even when the target IS reachable, never leave the operator with zero."""
     import shutil
 
-    files = [mk(tmp_path, f"r{i}", age_days=40 - i, size=GB) for i in range(6)]
+    files = [mk(tmp_path, f"r{i}", age_days=40 - i, size=MB) for i in range(6)]
     monkeypatch.setattr(
         shutil, "disk_usage",
-        lambda _p: type("U", (), {"total": 100 * GB, "used": 98 * GB,
-                                  "free": 2 * GB})())
-    assert run(tmp_path, min_free_gb=5, min_keep=3) == 0
+        lambda _p: type("U", (), {"total": 100 * MB, "used": 98 * MB,
+                                  "free": 2 * MB})())
+    # 2 free + 6 recordings would reach 7, but only by deleting 5 of them. (A
+    # target of 5 is met by the 3 oldest and passes with no keep-floor at all.)
+    assert run(tmp_path, min_free_gb=mb(7), min_keep=3) == 0
     survivors = [p for p in files if p.exists()]
     assert len(survivors) >= 3, "keep-floor was ignored"
     # the newest are the ones kept

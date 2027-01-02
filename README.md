@@ -133,9 +133,16 @@ changelog says when a release needs this.
 
 ### What leaves your machine
 
-Only finished matches: the final stats and the `.sqrx` replay, once a round is
-over. Nothing live is sent. Both are sealed with a key that stays on your
-server. [`PRIVACY.md`](PRIVACY.md) lists exactly what is sent.
+- **After a round:** its final stats and the `.sqrx` replay.
+- **During a round, once a minute:** a summary for "Playing now" (map, mode,
+  elapsed time, number of players, factions, tickets, and whether a replay is
+  being recorded). No names and no positions.
+- **About the reader:** its version, the Squad build and whether it can still
+  read the game.
+
+It all goes over HTTPS, and everything but the replay file is also encrypted
+with a key of this machine's own. [`PRIVACY.md`](PRIVACY.md) lists exactly what
+is sent.
 
 ### Stop it or hide it
 
@@ -154,8 +161,8 @@ unless you run `sqreader enroll`.
 
 ### Requirements
 
-- **Linux.** The reader depends on `/proc/<pid>/mem`; it does not run on Windows
-  or macOS.
+- **Linux or Windows.** On Linux the reader uses `/proc/<pid>/mem`; on Windows
+  `ReadProcessMemory` (see [On Windows](#on-windows)). macOS is not supported.
 - **Python ≥ 3.10.**
 - Permission to read the game process's memory: run as **root**, or grant the
   Python process `CAP_SYS_PTRACE` and `CAP_DAC_READ_SEARCH`.
@@ -179,6 +186,37 @@ sudo sqreader serve
 
 On a standard single-instance box **no configuration is needed**: the Squad
 server is found by its process name.
+
+### On Windows
+
+The reader runs beside a Windows Squad server (`SquadGameServer.exe`) too. On
+Windows it opens the game with read access only (`PROCESS_VM_READ`), runs as
+the same account as the game, and needs no administrator rights once
+installed. From a source checkout:
+
+```powershell
+pip install -e .
+sqreader diagnose --deep      # can this machine read the game? one report
+sqreader serve
+```
+
+For a machine you do not administer yourself there is a self-contained
+package (its own Python, nothing installed system-wide, one scheduled task).
+From 1.5.0 on, every [release](https://github.com/cagrianilokumus/squadreader/releases)
+carries it as `sqreader-<version>-windows-x64.zip`, with its SHA-256 beside it.
+Unpack it on the game server and run, in that folder:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -SquadPort <Port=>
+```
+
+`packaging\windows\build.ps1` builds the same package from a source checkout.
+
+[`packaging/windows/INSTALL.md`](packaging/windows/INSTALL.md) is the guide
+for whoever installs it, and
+[`packaging/windows/TECHNICAL-SUMMARY.md`](packaging/windows/TECHNICAL-SUMMARY.md)
+what it does on the machine. Self-update is off on Windows: a release is
+installed by re-running `install.ps1` from the new package.
 
 ### In Docker
 
@@ -479,13 +517,14 @@ Example systemd units and an nginx/Caddy reverse-proxy are in [`deploy/`](deploy
 | `sqreader summary` | one line about the current match; the quickest check that the reader can see the game |
 | `sqreader snapshot --pretty` | one full JSON snapshot of the live match |
 | `sqreader watch` | snapshots in a loop, to the terminal or a `captures/*.ndjson` file |
-| `sqreader serve` | record matches and serve the replay viewer and stats (`--push` also publishes finished matches) |
+| `sqreader serve` | record matches and serve the replay viewer and stats (`--push` also publishes them) |
 | `sqreader doctor` | resolve every memory offset against the running binary and report any that moved |
+| `sqreader diagnose` | one report on whether this machine can run the reader (process, account, memory access, log); `--deep` also reads the game, `--out` saves it to send |
 | `sqreader enroll <TOKEN>` | register this machine with a central site; `--status` shows the enrolment and push queue |
 | `sqreader stats-backfill` | rebuild the stats database from recordings on disk; `--push` publishes them |
 | `sqreader stats-elo-recalc` | recompute every ELO rating from scratch, oldest match first |
 | `sqreader retention` | prune old recordings by age, total size and free disk space |
-| `sqreader selftest` | check that crypto, compression and the bundled data work on this machine |
+| `sqreader selftest` | check that crypto, compression, the bundled data and the object walk work on this machine, and whether numpy speeds the walk up |
 | `sqreader version` | print the build version |
 
 Every command takes `--help`.
@@ -494,10 +533,10 @@ Every command takes `--help`.
 
 The reader only observes what the game already holds in memory, and **by
 default writes only to local files — nothing is sent anywhere.** The single
-opt-in exception is the optional central push: if you run `sqreader enroll`,
-*finished* matches (stats + `.sqrx` replays) are pushed to a
-central platform you chose. See [`PRIVACY.md`](PRIVACY.md) for exactly what is
-sent and how to turn it off.
+opt-in exception is the optional central push: if you run `sqreader enroll` and
+switch push on, finished matches (stats + `.sqrx` replays) and a short summary
+of the match being played go to a central platform you chose. See
+[`PRIVACY.md`](PRIVACY.md) for exactly what is sent and how to turn it off.
 
 | Data | Source | Written to |
 |------|--------|------------|
@@ -510,7 +549,8 @@ See [PRIVACY.md](PRIVACY.md) for what is stored, how long, and how to delete it.
 
 ## Known limitations
 
-- **Linux only** (depends on `/proc/<pid>/mem`).
+- **Linux and Windows only.** Self-update and squadreader.com's one-line
+  installer are Linux-only for now; on Windows a release is installed by hand.
 - **Squad-version-specific.** The offsets were reverse-engineered on Squad
   v10.4.1 ([`docs/offsets.md`](docs/offsets.md)). Since 1.4.5 the reader
   re-derives them from the running binary at startup, which carried it through

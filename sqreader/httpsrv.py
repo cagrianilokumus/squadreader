@@ -18,6 +18,8 @@ Endpoints
     GET /api/recordings         list FINALIZED .sqrx files with sidecar metadata
     GET /api/recording/<id>     decompressed NDJSON stream for one finished file
     GET /api/recording/<id>/meta  just the sidecar metadata for one file
+    GET /api/custom-maps        operator-supplied minimaps + bounds for maps
+                                sqreader does not ship (see custom_maps.py)
 
 The `/api/recordings*` endpoints only activate when the server is
 started with a `recordings_dir` (passed through from
@@ -478,6 +480,8 @@ def _make_handler(
                 self._handle_matches()
             elif path in ("/api/layers", "/api/layers/"):
                 self._handle_layers()
+            elif path in ("/api/custom-maps", "/api/custom-maps/"):
+                self._handle_custom_maps()
             elif path in ("/health/deep", "/api/health/deep"):
                 self._handle_health_deep()
             elif path in ("/health", "/healthz"):
@@ -565,8 +569,9 @@ def _make_handler(
                 self.send_error(404, "no such endpoint")
                 return
             if health_provider is None:
-                self.send_error(404, "deep health disabled "
-                                "(no health provider wired)")
+                # Turned off (`serve --no-deep-health`) or never wired. The
+                # same answer as any unknown path, so a probe learns nothing.
+                self.send_error(404, "no such endpoint")
                 return
             try:
                 payload = health_provider()
@@ -834,6 +839,10 @@ def _make_handler(
                 self._send_json(layers_with_kills(db))
             except Exception as e:
                 self.send_error(500, f"stats query failed: {e!r}")
+
+        def _handle_custom_maps(self) -> None:
+            from . import custom_maps
+            self._send_json(custom_maps.load(sqmaps_dir))
 
         def _handle_matches(self) -> None:
             db = self._stats_db_or_404()

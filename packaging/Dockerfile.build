@@ -45,12 +45,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # cryptography ships manylinux wheels with the Rust extension prebuilt — let
 # pip fetch those rather than dragging a Rust toolchain into the image.
-RUN python3 -m pip install --no-cache-dir \
-        "nuitka>=2.4" \
-        "zstandard>=0.22,<1.0" \
-        "cryptography>=42" \
-        "numpy>=1.24" \
-        "ordered-set" "wheel"
+#
+# Pinned: with open ranges here, 1.5.0 was compiled by a newer Nuitka than
+# 1.4.10 without anybody choosing that, and came out 10 MB smaller.
+COPY requirements-build.txt /tmp/requirements-build.txt
+RUN python3 -m pip install --no-cache-dir --require-hashes \
+        -r /tmp/requirements-build.txt
 
 WORKDIR /src
 ENTRYPOINT ["/bin/bash"]

@@ -4,11 +4,14 @@
 # through packaging/Dockerfile.build + packaging/build.sh, exactly as it would
 # on a workstation. That is deliberate — a second, CI-only build recipe would
 # drift from the local one, and the drift would surface as an artifact that
-# works in CI and dies on an operator's box.
+# works in CI and dies on an operator's box. The Windows package is the one
+# exception: it can only be built on Windows, so it has a job of its own below.
 #
 # Trigger manually (Actions -> Build agent -> Run workflow) or by pushing a
 # v* tag. Nothing runs on ordinary pushes; compiling on every commit would burn
-# private-repo minutes for no benefit.
+# minutes for no benefit. A pull request that changes how the binary is built
+# compiles it once and publishes nothing: before that, such a change was first
+# tried by the release itself.
 name: Build agent
 
 on:
@@ -20,6 +23,12 @@ on:
         default: true
   push:
     tags: ["v*"]
+  pull_request:
+    paths:
+      - packaging/Dockerfile.build
+      - packaging/requirements-build.txt
+      - packaging/build.sh
+      - .github/workflows/build-agent.yml
 
 permissions:
   contents: write        # publish the binary as a release asset
@@ -61,7 +70,7 @@ jobs:
       # each run so nothing accumulates. This build is UNSIGNED — signing is a
       # separate step before central will actually serve it.
       - name: Publish binary to the ci-build prerelease
-        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        if: ${{ github.event_name == 'workflow_dispatch' && !startsWith(github.ref, 'refs/tags/v') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -110,3 +119,45 @@ jobs:
           gh release create "$TAG" dist/sqreader-* dist/SHA256SUMS \
             --title "$TAG" \
             --notes-file notes.md
+
+  # The self-contained Windows package, attached to the release the job above
+  # has just published. It runs after that job so that a failure here cannot
+  # hold back the Linux binary; re-running the failed job is enough to add the
+  # package later, which is what --clobber is for.
+  #
+  # It goes straight to the release, not through an Actions artifact, for the
+  # storage reason given above. Its checksum is a file of its own: people fetch
+  # the Linux binary alone and run `sha256sum -c SHA256SUMS`, and a line for a
+  # file they do not have would fail that.
+  windows:
+    if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      # Ends by running `version` and `selftest` with the packaged Python.
+      - name: Build the package
+        shell: powershell
+        run: ./packaging/windows/build.ps1 -Python python
+
+      - name: Attach it to the tagged release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          # Named from the tag: if __version__ was not bumped there is no such
+          # file, and this stops instead of publishing the wrong version.
+          zip="sqreader-${TAG#v}-windows-x64.zip"
+          cd dist
+          test -f "$zip"
+          # build.ps1 writes CRLF, which sha256sum takes for part of the name.
+          tr -d '\r' < SHA256SUMS > "$zip.sha256"
+          sha256sum -c "$zip.sha256"
+          gh release upload "$TAG" "$zip" "$zip.sha256" --clobber

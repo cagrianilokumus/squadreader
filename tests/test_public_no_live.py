@@ -265,3 +265,31 @@ def test_player_profile_excludes_the_in_progress_match(tmp_path):
     finally:
         srv.shutdown()
         srv.server_close()
+
+
+def test_deep_health_can_be_turned_off(tmp_path):
+    # `serve --no-deep-health` wires no provider: the endpoint then answers
+    # exactly like a path that does not exist, so a probe learns nothing.
+    srv = serve_in_background("127.0.0.1", 0, _TickBeat(), health_provider=None)
+    port = srv.server_address[1]
+    try:
+        for path in ("/health/deep", "/api/health/deep"):
+            assert _status(port, path) == 404
+        assert _status(port, "/health") == 200
+    finally:
+        srv.shutdown()
+
+    srv = serve_in_background("127.0.0.1", 0, _TickBeat(),
+                              health_provider=lambda: {"pid": 1})
+    port = srv.server_address[1]
+    try:
+        assert _status(port, "/health/deep") == 200
+    finally:
+        srv.shutdown()
+
+
+def test_serve_has_a_switch_for_deep_health():
+    from sqreader import cli
+    p = cli.build_parser()
+    assert p.parse_args(["serve"]).no_deep_health is False
+    assert p.parse_args(["serve", "--no-deep-health"]).no_deep_health is True
